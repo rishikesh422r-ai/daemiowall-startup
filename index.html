@@ -1,77 +1,80 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b1014">
-  <meta name="description" content="DAEMIO — Human + AI innovation ecosystem.">
-  <title>DAEMIO — Human + AI Innovation</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101613">
+<meta name="description" content="DAEMIO by DAEMIOWALL — human direction and AI capability, working together.">
+<title>DAEMIO — Human + AI, Working as One</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101613;--surface:#17211b;--surface2:#1c2921;--ink:#f4f2e9;--muted:#aab5aa;--bronze:#c7aa7d;--mint:#9ccbb5;--line:rgba(229,235,222,.13);--max:1160px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font:15px/1.65 "DM Sans",sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.eyebrow{color:var(--bronze);font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}.serif{font-family:Manrope,sans-serif;letter-spacing:-.06em}.muted{color:var(--muted)}
+header{position:sticky;top:0;z-index:10;background:rgba(16,22,19,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font:800 1.05rem Manrope,sans-serif;letter-spacing:.17em;display:flex;align-items:center;gap:11px}.brand-mark{height:30px;width:30px;border:1px solid var(--bronze);border-radius:50%;display:grid;place-items:center;color:var(--bronze);letter-spacing:0}.navlinks{display:flex;gap:27px;color:#c0c9c0;font-size:.84rem}.navlinks a:hover{color:var(--bronze)}.nav-cta{border:1px solid rgba(199,170,125,.6);padding:9px 15px;color:var(--bronze);font-size:.8rem}.menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);padding:8px 12px}
+.hero{min-height:660px;display:flex;align-items:center;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}.hero:before{content:"";position:absolute;width:680px;height:680px;right:-130px;top:-20px;border-radius:50%;background:radial-gradient(circle,rgba(156,203,181,.16),rgba(199,170,125,.07) 42%,transparent 69%)}.hero:after{content:"";position:absolute;width:390px;height:390px;right:7%;top:18%;border:1px solid rgba(199,170,125,.14);border-radius:50%;box-shadow:0 0 0 45px rgba(199,170,125,.025),0 0 0 90px rgba(156,203,181,.02)}.hero-content{position:relative;z-index:1;padding:100px 0;max-width:760px}.hero h1{font:600 clamp(3.2rem,7.8vw,6.7rem)/.99 Manrope,sans-serif;letter-spacing:-.075em;margin:24px 0}.hero h1 span{color:var(--bronze)}.hero-copy{max-width:610px;color:#bac4ba;font-size:1.05rem;line-height:1.9}.actions{display:flex;align-items:center;gap:25px;margin-top:34px;flex-wrap:wrap}.btn{display:inline-flex;gap:17px;align-items:center;background:var(--bronze);color:#172019;padding:13px 19px;font-weight:700;font-size:.84rem}.underlink{border-bottom:1px solid #788078;padding:9px 0;color:#d4d9d2;font-size:.85rem}.hero-meta{display:flex;gap:35px;flex-wrap:wrap;margin-top:70px;color:#8b978d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}.hero-meta strong{display:block;color:var(--ink);font-size:.87rem;letter-spacing:0;text-transform:none;font-weight:500}
+section{padding:105px 0;border-bottom:1px solid var(--line)}.section-head{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:end;margin-bottom:54px}.section-head h2{font:600 clamp(2.2rem,4.3vw,3.9rem)/1.08 Manrope,sans-serif;letter-spacing:-.06em;margin-top:15px}.section-head p{color:var(--muted);max-width:490px;line-height:1.85}
+.statement{background:linear-gradient(115deg,#17211b,#121a15 70%)}.statement-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:75px;align-items:center}.statement h2{font:500 clamp(2.5rem,5vw,4.8rem)/1.08 Manrope,sans-serif;letter-spacing:-.065em}.statement h2 em{color:var(--bronze);font-style:normal}.statement p{color:var(--muted);margin-top:23px;max-width:500px}.belief{padding:12px 0 12px 24px;border-left:1px solid var(--bronze);margin:18px 0}.belief b{display:block;font:600 1.1rem Manrope,sans-serif}.belief span{color:var(--muted);font-size:.88rem}
+.feature-stream{border-top:1px solid var(--line)}.feature{display:grid;grid-template-columns:62px 1fr 1.1fr 28px;gap:22px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);transition:.22s}.feature:hover{padding-left:12px;background:linear-gradient(90deg,rgba(199,170,125,.07),transparent 75%)}.feature-index{font:500 .85rem Manrope,sans-serif;color:var(--bronze)}.feature h3{font:600 1.2rem Manrope,sans-serif;letter-spacing:-.025em}.feature p{color:var(--muted);font-size:.88rem;max-width:470px}.feature-arrow{color:var(--bronze);font-size:1.25rem}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.principle{padding:28px 28px 30px 0}.principle+.principle{padding-left:28px;border-left:1px solid var(--line)}.principle small{color:var(--bronze);letter-spacing:.12em}.principle h3{font:600 1.18rem Manrope,sans-serif;margin:14px 0 8px}.principle p{color:var(--muted);font-size:.88rem}
+.process{background:#131b16}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}.step{border-top:1px solid var(--bronze);padding-top:20px}.step-num{font:500 2.1rem Manrope,sans-serif;color:rgba(199,170,125,.55)}.step h3{font:600 1.17rem Manrope,sans-serif;margin:13px 0 8px}.step p{color:var(--muted);font-size:.88rem}
+.workspace{display:grid;grid-template-columns:.85fr 1.15fr;gap:65px;align-items:start}.workspace h2{font:600 clamp(2.4rem,4.5vw,4rem)/1.08 Manrope,sans-serif;letter-spacing:-.06em;margin:16px 0}.workspace-copy p{color:var(--muted);max-width:420px}.workspace-note{margin-top:27px;color:#879389;font-size:.78rem}.work-surface{position:relative;padding:25px 0;border-top:1px solid var(--bronze);border-bottom:1px solid var(--line)}.work-surface:before{content:"";position:absolute;right:0;top:0;width:85px;height:1px;background:var(--mint)}.work-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.work-head strong{font:600 .98rem Manrope,sans-serif}.status{color:var(--mint);font-size:.72rem;letter-spacing:.05em}#daemio-project-input{width:100%;min-height:145px;background:#111a14;border:1px solid rgba(229,235,222,.17);color:var(--ink);padding:16px;outline:none;resize:vertical;font:inherit}#daemio-project-input:focus{border-color:var(--bronze)}#daemio-project-input::placeholder{color:#7e8a80}.work-actions{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:15px}#daemio-run-project{background:var(--bronze);border:0;color:#172019;padding:12px 17px;font-weight:700;cursor:pointer}#daemio-output{white-space:pre-wrap;overflow-wrap:anywhere;color:#dce5dc;margin-top:22px;padding:15px 0;border-top:1px solid var(--line);min-height:28px;font-size:.88rem}.tiny{font-size:.73rem;color:#879389}
+.closing{background:linear-gradient(120deg,#18231c,#101613)}.closing-inner{text-align:center;max-width:850px;margin:auto}.closing h2{font:600 clamp(2.5rem,5.3vw,4.8rem)/1.08 Manrope,sans-serif;letter-spacing:-.065em;margin:18px 0}.closing h2 span{color:var(--bronze)}.closing p{color:var(--muted);max-width:650px;margin:auto}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.contact h2{font:600 clamp(2.3rem,4.4vw,3.8rem)/1.08 Manrope,sans-serif;letter-spacing:-.06em;margin-top:15px}.contact p{color:var(--muted);margin-top:14px}.email{justify-self:end;color:var(--bronze);font:500 clamp(1rem,2vw,1.45rem) Manrope,sans-serif;border-bottom:1px solid rgba(199,170,125,.5);padding-bottom:9px}
+footer{padding:30px 0 38px}.footer{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.copyright,.footer-links{font-size:.75rem;color:#879389}.footer-links{display:flex;gap:20px}
+@media(max-width:800px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#121a15;padding:20px 24px;flex-direction:column;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero{min-height:590px}.hero:after{right:-220px;opacity:.5}.section-head,.statement-grid,.workspace,.contact{grid-template-columns:1fr;gap:28px}section{padding:78px 0}.feature{grid-template-columns:38px 1fr 20px;gap:14px}.feature p{grid-column:2}.principles,.steps{grid-template-columns:1fr}.principle,.principle+.principle{padding:23px 0;border-left:0;border-bottom:1px solid var(--line)}.step{padding:20px 0}.email{justify-self:start}}
+@media(max-width:480px){.wrap{width:calc(100% - 34px)}.hero h1{font-size:3.25rem}.hero-content{padding:80px 0}.hero-meta{gap:20px}.feature{grid-template-columns:28px 1fr 16px}.feature h3{font-size:1.05rem}}
+</style>
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="DAEMIO home"><span class="brand-mark">D</span><span>DAEMIO</span></a>
-    <nav class="desktop-nav">
-      <a href="#platform">Platform</a><a href="#engines">Engines</a><a href="#solutions">Solutions</a><a href="#workspace">Workspace</a>
-    </nav>
-    <div class="top-actions"><a class="text-link" href="#workspace">Sign in</a><a class="button button-small button-light" href="#workspace">Enter workspace <span>↗</span></a><button class="menu-toggle" aria-label="Open menu">☰</button></div>
-  </header>
-  <main id="home">
-    <section class="hero wrap">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> HUMAN + AI INNOVATION ECOSYSTEM</div>
-        <h1>Ideas deserve<br><em>intelligent execution.</em></h1>
-        <p class="hero-lede">Create specialist AI agents, solve meaningful problems, and turn ambitious ideas into working products — with people in control.</p>
-        <div class="hero-actions"><a class="button button-light" href="#workspace">Explore the workspace <span>↗</span></a><a class="button button-quiet" href="#engines">Discover the engines <span>↓</span></a></div>
-        <div class="hero-proof"><div class="proof-avatars"><i>D</i><i>AI</i><i>+</i></div><span>One ecosystem. Many ways to build.</span></div>
-      </div>
-      <div class="hero-visual">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="core-card">
-          <div class="core-top"><span class="tiny-label">DEEMIO CORE</span><span class="status"><b></b> READY TO THINK</span></div>
-          <div class="core-symbol"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-          <div class="core-title">Intelligence,<br><strong>orchestrated.</strong></div>
-          <div class="core-foot"><span>REASON</span><span>PLAN</span><span>BUILD</span></div>
-        </div>
-        <div class="float-note note-top"><span class="note-icon">✳</span><div><b>Specialist agents</b><small>Working in coordination</small></div></div>
-        <div class="float-note note-bottom"><span class="note-icon note-blue">↗</span><div><b>Human approval</b><small>Control stays with you</small></div></div>
-      </div>
-    </section>
-    <section class="ticker"><div>AGENT PRODUCTION <i>✳</i> REAL-WORLD SOLUTIONS <i>✳</i> APP & WEB CREATION <i>✳</i> HUMAN + AI COLLABORATION <i>✳</i> INNOVATION <i>✳</i></div></section>
-    <section class="section wrap" id="platform">
-      <div class="section-head"><div><div class="eyebrow">THE PLATFORM</div><h2>More than a chat.<br><em>A place to make progress.</em></h2></div><p>DAEMIO connects intelligence, creation and execution in one coherent environment — from the first question to a reviewed, tested outcome.</p></div>
-      <div class="feature-grid">
-        <article class="feature-card feature-large"><div class="card-top"><span class="card-index">01 / CREATE</span><span class="card-arrow">↗</span></div><div class="feature-icon">⌘</div><h3>AI Agent Production</h3><p>Design purpose-built agents with clear roles, tools, knowledge and boundaries.</p><a href="#engines">Explore agent engine ↗</a><div class="card-decoration deco-nodes"><i></i><i></i><i></i><i></i><i></i></div></article>
-        <article class="feature-card"><div class="card-top"><span class="card-index">02 / SOLVE</span><span class="card-arrow">↗</span></div><div class="feature-icon">⌁</div><h3>Real-World Solutions</h3><p>Research problems, assess feasibility and shape practical prototypes.</p><a href="#solutions">Explore solutions ↗</a></article>
-        <article class="feature-card"><div class="card-top"><span class="card-index">03 / BUILD</span><span class="card-arrow">↗</span></div><div class="feature-icon">▱</div><h3>App & Website Studio</h3><p>Move from requirements to interface, code, testing and deployment review.</p><a href="#engines">Explore creation engine ↗</a></article>
-        <article class="feature-card"><div class="card-top"><span class="card-index">04 / DISCOVER</span><span class="card-arrow">↗</span></div><div class="feature-icon">✳</div><h3>Idea Hub</h3><p>Capture opportunities, develop concepts and turn promising ideas into plans.</p><a href="#solutions">Explore Idea Hub ↗</a></article>
-        <article class="feature-card feature-wide"><div class="card-top"><span class="card-index">05 / COLLABORATE</span><span class="card-arrow">↗</span></div><div class="wide-content"><div><div class="feature-icon">◌</div><h3>Human + AI Collaboration</h3><p>Bring people and specialist agents together around shared goals, tasks and approvals.</p><a href="#workspace">Explore collaboration ↗</a></div><div class="collab-visual"><div class="collab-person">HUMAN</div><div class="collab-line"></div><div class="collab-ai">AI</div><div class="collab-caption">Shared direction. Clear accountability.</div></div></div></article>
-      </div>
-    </section>
-    <section class="engine-section" id="engines"><div class="wrap">
-      <div class="section-head"><div><div class="eyebrow">THE INTELLIGENCE ARCHITECTURE</div><h2>One core.<br><em>Specialist engines.</em></h2></div><p>DEEMIO Core coordinates focused engines. Each engine has a defined responsibility, while permissions and human review govern consequential actions.</p></div>
-      <div class="engine-layout"><div class="engine-core"><div class="core-ring"><span>DEEMIO<br><b>CORE</b></span></div><small>INTELLIGENCE · MEMORY · ORCHESTRATION</small></div><div class="engine-list">
-        <div class="engine-row"><span>01</span><b>Agent Production Engine</b><small>Configure, test and manage specialist agents</small><i>↗</i></div>
-        <div class="engine-row"><span>02</span><b>Innovation Engine</b><small>Discover problems and develop solutions</small><i>↗</i></div>
-        <div class="engine-row"><span>03</span><b>Creation Engine</b><small>Build apps, websites and prototypes</small><i>↗</i></div>
-        <div class="engine-row"><span>04</span><b>Research Engine</b><small>Gather evidence and synthesize findings</small><i>↗</i></div>
-        <div class="engine-row"><span>05</span><b>Execution Engine</b><small>Coordinate approved multi-step workflows</small><i>↗</i></div>
-        <div class="engine-row"><span>06</span><b>Knowledge Engine</b><small>Manage project context and reusable knowledge</small><i>↗</i></div>
-        <div class="engine-row"><span>07</span><b>Collaboration Engine</b><small>Coordinate people, tasks and reviews</small><i>↗</i></div>
-        <div class="engine-row"><span>08</span><b>Governance Engine</b><small>Permissions, audit trails and safeguards</small><i>↗</i></div>
-      </div></div>
-    </div></section>
-    <section class="section wrap" id="solutions"><div class="section-head"><div><div class="eyebrow">FROM CHALLENGE TO OUTCOME</div><h2>Make the next idea<br><em>real and useful.</em></h2></div><p>Use DAEMIO to explore a challenge, understand the people affected, validate an approach and plan a responsible prototype.</p></div>
-      <div class="journey"><div class="journey-step"><span>01</span><b>Discover</b><small>Frame the problem and the people it affects.</small></div><div class="journey-step"><span>02</span><b>Research</b><small>Gather evidence, constraints and opportunities.</small></div><div class="journey-step"><span>03</span><b>Design</b><small>Shape a solution and define success criteria.</small></div><div class="journey-step"><span>04</span><b>Build</b><small>Create a prototype with human oversight.</small></div><div class="journey-step"><span>05</span><b>Validate</b><small>Test, learn and prepare the next release.</small></div></div>
-    </section>
-    <section class="workspace-section" id="workspace"><div class="wrap workspace-wrap"><div class="workspace-copy"><div class="eyebrow">YOUR CREATION ENVIRONMENT</div><h2>Meet your<br><em>DEEMIO Workspace.</em></h2><p>A focused environment for thinking, researching, building and coordinating work. Start with a clear objective; bring in the right specialist when you need one.</p><ul><li><span>✓</span> Projects and persistent context</li><li><span>✓</span> Specialist agent coordination</li><li><span>✓</span> Review and approval checkpoints</li><li><span>✓</span> Execution history and progress</li></ul><a class="button button-light" href="#contact">Request early access <span>↗</span></a></div>
-      <div class="workspace-mock"><div class="mock-sidebar"><div class="mock-brand">D.</div><div class="mock-nav active">◫ &nbsp; Overview</div><div class="mock-nav">✳ &nbsp; Agents</div><div class="mock-nav">⌘ &nbsp; Projects</div><div class="mock-nav">⌁ &nbsp; Idea Hub</div><div class="mock-nav">⚙ &nbsp; Settings</div><div class="mock-user"><span>R</span><small>Workspace</small></div></div><div class="mock-main"><div class="mock-heading"><span>WORKSPACE / OVERVIEW</span><b>•••</b></div><h3>What are we building today?</h3><p>Describe an outcome. DEEMIO can help you plan the work.</p><div class="mock-prompt">I want to create a platform that helps local communities…<span>↗</span></div><div class="mock-label">START WITH A WORKFLOW</div><div class="mock-actions"><div>⌕ <b>Research</b><small>Explore a topic</small></div><div>⌘ <b>Build</b><small>Create a product</small></div><div>✳ <b>Plan</b><small>Structure a project</small></div></div><div class="mock-bottom"><span>● Workspace ready</span><span>Human approval enabled</span></div></div></div>
-    </div></section>
-    <section class="section wrap" id="contact"><div class="cta-panel"><div><div class="eyebrow">BUILD WITH INTENTION</div><h2>Bring the idea.<br><em>We'll shape the work.</em></h2><p>DAEMIO is being developed as a connected ecosystem for builders, teams and innovators.</p></div><a class="button button-light" href="mailto:hello@daemio.com">Contact DAEMIO ↗</a></div></section>
-  </main>
-  <footer class="footer wrap"><a class="brand" href="#home"><span class="brand-mark">D</span><span>DAEMIO</span></a><span>Human + AI. Built with purpose.</span><span>© 2027 DAEMIO</span></footer>
-  <script src="app.js"></script>
-</body></html>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><span class="brand-mark">D</span>DAEMIO</a>
+<nav class="navlinks" id="navlinks"><a href="#vision">Vision</a><a href="#features">Features</a><a href="#approach">Approach</a><a href="#workspace">Workspace</a><a href="#contact">Contact</a></nav>
+<a class="nav-cta" href="#workspace">Enter workspace ↗</a><button class="menu" id="menu-btn" aria-expanded="false">Menu</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap"><div class="hero-content">
+<div class="eyebrow">DAEMIO by DAEMIOWALL</div>
+<h1>Human vision.<br><span>AI capability.</span><br>One direction.</h1>
+<p class="hero-copy">A more thoughtful way to work with artificial intelligence. Bring human judgement and machine capability together to explore ideas, solve practical challenges and move meaningful work forward.</p>
+<div class="actions"><a class="btn" href="#workspace">Explore DAEMIO <span>↗</span></a><a class="underlink" href="#vision">Discover our vision</a></div>
+<div class="hero-meta"><div><strong>Human-led</strong>Purpose and decisions</div><div><strong>AI-enabled</strong>Analysis and assistance</div><div><strong>Outcome-minded</strong>Progress with purpose</div></div>
+</div></div></section>
+<section class="statement" id="vision"><div class="wrap statement-grid">
+<div><div class="eyebrow">A new working possibility</div><h2>Not human versus AI. <em>Human potential, amplified.</em></h2><p>AI is moving beyond simple answers. Its real opportunity is helping people understand challenges, explore possibilities and turn direction into useful outcomes — with people remaining in control.</p></div>
+<div><div class="belief"><b>Human intelligence sets the course.</b><span>Creativity, context, values and accountability.</span></div><div class="belief"><b>Artificial intelligence expands capability.</b><span>Research, reasoning, drafting and structured assistance.</span></div><div class="belief"><b>Collaboration moves work forward.</b><span>Shared direction, visible progress and reviewed results.</span></div></div>
+</div></section>
+<section id="features"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">The DAEMIO ecosystem</div><h2>Capabilities that connect into one flow.</h2></div><p>Instead of isolating every feature inside another card, DAEMIO brings its capabilities together as a continuous workspace — from the first question to the final review.</p></div>
+<div class="feature-stream">
+<article class="feature"><div class="feature-index">01</div><h3>Idea discovery</h3><p>Clarify an opportunity, define the challenge and turn scattered thoughts into a useful direction.</p><div class="feature-arrow">↗</div></article>
+<article class="feature"><div class="feature-index">02</div><h3>Research intelligence</h3><p>Explore information, compare approaches and organise insights to support better decisions.</p><div class="feature-arrow">↗</div></article>
+<article class="feature"><div class="feature-index">03</div><h3>Project planning</h3><p>Break a goal into achievable stages, requirements, priorities and clear next actions.</p><div class="feature-arrow">↗</div></article>
+<article class="feature"><div class="feature-index">04</div><h3>Creation studio</h3><p>Assist with website files, prototypes, content and other practical digital deliverables.</p><div class="feature-arrow">↗</div></article>
+<article class="feature"><div class="feature-index">05</div><h3>Review and refinement</h3><p>Inspect the work, identify gaps and improve the result through an iterative process.</p><div class="feature-arrow">↗</div></article>
+<article class="feature"><div class="feature-index">06</div><h3>Human-approved execution</h3><p>Prepare important actions and keep final approval with the person responsible.</p><div class="feature-arrow">↗</div></article>
+</div></div></section>
+<section><div class="wrap"><div class="section-head"><div><div class="eyebrow">Designed around trust</div><h2>Powerful assistance. Clear human control.</h2></div><p>Useful AI collaboration needs more than capability. It needs understandable actions, responsible boundaries and people who remain accountable for the outcome.</p></div>
+<div class="principles"><article class="principle"><small>01 / DIRECTION</small><h3>People define the goal</h3><p>Users provide context, choose priorities and decide what success should mean.</p></article><article class="principle"><small>02 / COLLABORATION</small><h3>AI helps move the work</h3><p>Intelligent assistance supports analysis, planning, creation and iteration.</p></article><article class="principle"><small>03 / APPROVAL</small><h3>Important actions stay reviewed</h3><p>Consequential external actions should be visible and require explicit approval.</p></article></div>
+</div></section>
+<section class="process" id="approach"><div class="wrap"><div class="section-head"><div><div class="eyebrow">A connected process</div><h2>From a challenge to a considered result.</h2></div><p>A simple rhythm keeps human direction and AI assistance aligned throughout the work.</p></div>
+<div class="steps"><article class="step"><div class="step-num">01</div><h3>Define the intent</h3><p>Describe the problem, the outcome you want and the constraints that matter.</p></article><article class="step"><div class="step-num">02</div><h3>Explore and create</h3><p>Use AI assistance to research, plan, prepare and develop the work.</p></article><article class="step"><div class="step-num">03</div><h3>Review and move forward</h3><p>Evaluate the result, refine it and approve any consequential next action.</p></article></div>
+</div></section>
+<section id="workspace"><div class="wrap workspace">
+<div class="workspace-copy"><div class="eyebrow">Your working space</div><h2>Start with what matters.</h2><p>Give DAEMIO a project direction. When the backend is connected, your request can be sent to the workspace API and its response displayed here.</p><div class="workspace-note">A clear brief is the beginning of meaningful progress.</div></div>
+<div class="work-surface"><div class="work-head"><strong>New workspace request</strong><span class="status" id="daemio-api-status">● Ready</span></div><textarea id="daemio-project-input" placeholder="What would you like to explore, plan, create or improve?" aria-label="Workspace request"></textarea><div class="work-actions"><span class="tiny">Human direction · AI assistance</span><button id="daemio-run-project" type="button">Continue with DAEMIO ↗</button></div><div id="daemio-output" aria-live="polite"></div></div>
+</div></section>
+<section class="closing"><div class="wrap closing-inner"><div class="eyebrow">The next chapter of work</div><h2>Better together.<br><span>Built with intention.</span></h2><p>DAEMIOWALL is exploring a future where human ambition and intelligent systems work together to address real needs and create practical possibilities.</p></div></section>
+<section id="contact"><div class="wrap contact"><div><div class="eyebrow">Connect with us</div><h2>Have a challenge worth exploring?</h2><p>Start a conversation about ideas, technology and human–AI collaboration.</p></div><a class="email" href="mailto:hello@daemiowalltech.com">hello@daemiowalltech.com ↗</a></div></section>
+</main>
+<footer><div class="wrap footer"><a class="brand" href="#home"><span class="brand-mark">D</span>DAEMIO</a><div class="copyright">© <span id="year"></span> DAEMIOWALL · Human + AI collaboration</div><div class="footer-links"><a href="#vision">Vision</a><a href="#features">Features</a><a href="#contact">Contact</a></div></div></footer>
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+const menu=document.getElementById("menu-btn"),nav=document.getElementById("navlinks");
+menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");}));
+</script>
+<script src="app.js"></script>
+</body>
+</html>
