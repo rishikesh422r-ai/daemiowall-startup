@@ -1,1552 +1,387 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="DAEMIOWALL brings people and AI together to create custom AI agents, websites, applications and prototypes.">
-<title>DAEMIOWALL — Human + AI Collaboration</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root{
---ink:#111312;
---muted:#666b68;
---line:#e8eae8;
---soft:#f6f7f6;
---accent:#b18b58;
---max:1160px
-}
-
-*{box-sizing:border-box;margin:0;padding:0}
-
-html{
-scroll-behavior:smooth;
-scroll-padding-top:86px
-}
-
-body{
-font-family:"DM Sans",sans-serif;
-color:var(--ink);
-background:#fff;
-line-height:1.6;
--webkit-font-smoothing:antialiased
-}
-
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-
-.wrap{
-width:min(var(--max),calc(100% - 48px));
-margin-inline:auto
-}
-
-header{
-height:76px;
-position:sticky;
-top:0;
-z-index:20;
-background:rgba(255,255,255,.94);
-backdrop-filter:blur(14px);
-border-bottom:1px solid var(--line)
-}
-
-.nav{
-height:100%;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:26px
-}
-
-.brand{
-font:800 1.08rem "Manrope",sans-serif;
-letter-spacing:.12em;
-display:flex;
-align-items:center;
-gap:10px
-}
-
-.brand-symbol{
-height:29px;
-width:29px;
-border:1.5px solid #171917;
-border-radius:50%;
-display:grid;
-place-items:center;
-font-size:.75rem;
-letter-spacing:0
-}
-
-.links{
-display:flex;
-align-items:center;
-gap:27px;
-font-size:.84rem;
-color:#454a46
-}
-
-.links a:hover{color:var(--accent)}
-
-.nav-cta{
-padding:10px 16px;
-border:1px solid #171917;
-font-size:.82rem;
-font-weight:600;
-transition:.2s
-}
-
-.nav-cta:hover{
-background:#111312;
-color:white
-}
-
-.menu{
-display:none;
-background:#fff;
-border:1px solid var(--line);
-padding:8px 12px;
-font:600 .8rem "DM Sans";
-color:var(--ink)
-}
-
-/* HERO */
-
-.hero{padding:92px 0 76px}
-
-.hero-grid{
-display:grid;
-grid-template-columns:1.04fr .96fr;
-gap:58px;
-align-items:center
-}
-
-.kicker{
-font-size:.7rem;
-letter-spacing:.18em;
-text-transform:uppercase;
-font-weight:700;
-color:#7b6241
-}
-
-h1,h2,h3{font-family:"Manrope",sans-serif}
-
-h1{
-font-size:clamp(2.8rem,5.4vw,5.15rem);
-line-height:1.04;
-letter-spacing:-.065em;
-font-weight:650;
-margin:20px 0
-}
-
-h1 span{color:#8e7048}
-
-.hero-copy{
-max-width:555px;
-color:#5f6561;
-font-size:1.02rem;
-line-height:1.85
-}
-
-.hero-actions{
-display:flex;
-align-items:center;
-gap:22px;
-flex-wrap:wrap;
-margin-top:30px
-}
-
-.button{
-display:inline-flex;
-align-items:center;
-gap:14px;
-background:#111312;
-color:#fff;
-padding:13px 18px;
-font-size:.84rem;
-font-weight:600;
-border:1px solid #111312;
-transition:.2s
-}
-
-.button:hover{background:#343936}
-
-.inline-link{
-font-size:.84rem;
-font-weight:600;
-border-bottom:1px solid #aeb3af;
-padding:8px 0
-}
-
-/* HERO IMAGE - SEPARATE TEXT, NO OVERLAP */
-
-.hero-image{
-display:flex;
-flex-direction:column;
-width:100%;
-min-width:0
-}
-
-.hero-image img{
-width:100%;
-height:440px;
-object-fit:cover;
-filter:grayscale(100%);
-border-radius:3px
-}
-
-.image-note{
-position:relative;
-left:auto;
-bottom:auto;
-width:100%;
-max-width:none;
-margin-top:0;
-padding:20px 22px;
-background:#f6f7f6;
-border-left:2px solid var(--accent);
-box-shadow:none
-}
-
-.image-note strong{
-display:block;
-font:700 1rem "Manrope"
-}
-
-.image-note span{
-display:block;
-font-size:.82rem;
-color:var(--muted);
-margin-top:4px
-}
-
-/* TRUSTLINE */
-
-.trustline{
-border-top:1px solid var(--line);
-border-bottom:1px solid var(--line);
-padding:19px 0
-}
-
-.trustline-inner{
-display:flex;
-justify-content:space-between;
-gap:18px;
-flex-wrap:wrap;
-color:#5e645f;
-font-size:.76rem
-}
-
-.trustline b{
-color:#171917;
-font-weight:700
-}
-
-section{padding:88px 0}
-
-.section-head{
-display:flex;
-justify-content:space-between;
-align-items:end;
-gap:36px;
-margin-bottom:38px
-}
-
-.section-head h2{
-font-size:clamp(2rem,3.7vw,3.45rem);
-line-height:1.12;
-letter-spacing:-.055em;
-font-weight:650;
-margin-top:12px;
-max-width:650px
-}
-
-.section-head p{
-max-width:410px;
-color:var(--muted);
-font-size:.91rem;
-line-height:1.8
-}
-
-/* INTERACTIVE SERVICES */
-
-.services{background:var(--soft)}
-
-.service-grid{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:0;
-border-top:1px solid #dfe2df;
-border-left:1px solid #dfe2df;
-align-items:start
-}
-
-.service{
-min-width:0;
-min-height:205px;
-padding:27px 25px;
-border-right:1px solid #dfe2df;
-border-bottom:1px solid #dfe2df;
-background:#fff;
-transition:background .25s ease;
-overflow:hidden
-}
-
-.service:hover{background:#fdfcf9}
-
-.service.open{
-background:#fff;
-min-height:0
-}
-
-.service-no{
-font-size:.72rem;
-color:#92744c;
-letter-spacing:.1em;
-font-weight:700
-}
-
-/* Clickable service heading */
-
-.service-trigger{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:12px;
-width:100%;
-margin-top:27px;
-padding:0;
-border:0;
-background:transparent;
-color:var(--ink);
-text-align:left;
-cursor:pointer;
-font-family:inherit
-}
-
-.service-trigger h3{
-font-size:1.17rem;
-line-height:1.3;
-letter-spacing:-.025em;
-margin:0;
-font-weight:700
-}
-
-.service-chevron{
-flex-shrink:0;
-width:29px;
-height:29px;
-border:1px solid var(--line);
-border-radius:50%;
-display:grid;
-place-items:center;
-font-size:1rem;
-color:#8e7048;
-transition:transform .3s ease,background .3s ease
-}
-
-.service.open .service-chevron{
-transform:rotate(45deg);
-background:#f6f2eb
-}
-
-.service-summary{
-color:var(--muted);
-font-size:.86rem;
-line-height:1.75;
-margin-top:10px
-}
-
-/* Expandable content */
-
-.service-details{
-display:grid;
-grid-template-rows:0fr;
-opacity:0;
-transition:grid-template-rows .35s ease,opacity .25s ease
-}
-
-.service.open .service-details{
-grid-template-rows:1fr;
-opacity:1
-}
-
-.service-details-inner{
-overflow:hidden;
-min-height:0
-}
-
-.service-details-content{
-border-top:1px solid var(--line);
-margin-top:19px;
-padding-top:17px
-}
-
-.service-details-content h4{
-font:700 .8rem "Manrope";
-margin-bottom:10px
-}
-
-.service-details-content ul{
-list-style:none;
-display:grid;
-gap:8px
-}
-
-.service-details-content li{
-position:relative;
-padding-left:17px;
-color:#555c57;
-font-size:.81rem;
-line-height:1.55
-}
-
-.service-details-content li::before{
-content:"";
-position:absolute;
-left:0;
-top:9px;
-width:5px;
-height:5px;
-background:var(--accent);
-border-radius:50%
-}
-
-.service-enquiry{
-display:inline-flex;
-align-items:center;
-gap:8px;
-margin-top:19px;
-padding-bottom:3px;
-border-bottom:1px solid #b18b58;
-font-size:.8rem;
-font-weight:700
-}
-
-.service-enquiry:hover{color:#92744c}
-
-.service-arrow{display:none}
-
-/* COLLABORATION */
-
-.collab-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:58px;
-align-items:center
-}
-
-.collab-image img{
-height:410px;
-width:100%;
-object-fit:cover;
-filter:grayscale(100%);
-border-radius:2px
-}
-
-.collab-copy h2{
-font-size:clamp(2.15rem,4vw,3.7rem);
-line-height:1.1;
-letter-spacing:-.06em;
-margin:14px 0 18px
-}
-
-.collab-copy>p{
-color:var(--muted);
-font-size:.94rem;
-line-height:1.85
-}
-
-.points{
-margin-top:28px;
-border-top:1px solid var(--line)
-}
-
-.point{
-display:grid;
-grid-template-columns:32px 1fr;
-gap:14px;
-padding:16px 0;
-border-bottom:1px solid var(--line)
-}
-
-.point span{
-font-size:.72rem;
-color:#98784e;
-font-weight:700
-}
-
-.point b{
-display:block;
-font:650 .93rem "Manrope"
-}
-
-.point small{
-color:var(--muted);
-font-size:.8rem
-}
-
-/* PROCESS */
-
-.process{
-background:#111312;
-color:white
-}
-
-.process .kicker{color:#c7a77a}
-
-.process .section-head p{color:#b7bcb8}
-
-.process-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:34px
-}
-
-.process-item{
-border-top:1px solid #626762;
-padding-top:20px
-}
-
-.process-item .num{
-font:500 2rem "Manrope";
-color:#bda078
-}
-
-.process-item h3{
-font-size:1.12rem;
-margin:14px 0 8px
-}
-
-.process-item p{
-font-size:.86rem;
-color:#b7bcb8;
-line-height:1.75
-}
-
-/* WORK */
-
-.work-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:22px
-}
-
-.work-card{
-position:relative;
-min-height:275px;
-overflow:hidden;
-background:#e8e9e7
-}
-
-.work-card img{
-width:100%;
-height:275px;
-object-fit:cover;
-filter:grayscale(100%);
-transition:transform .5s
-}
-
-.work-card:hover img{transform:scale(1.035)}
-
-.work-caption{
-position:absolute;
-left:0;
-right:0;
-bottom:0;
-padding:30px 20px 17px;
-color:white;
-background:linear-gradient(transparent,rgba(0,0,0,.72))
-}
-
-.work-caption b{
-font:650 1rem "Manrope";
-display:block
-}
-
-.work-caption span{
-font-size:.76rem;
-color:#e2e4e2
-}
-
-/* PRICING */
-
-.pricing{background:var(--soft)}
-
-.pricing-row{
-display:grid;
-grid-template-columns:1.1fr .9fr;
-gap:50px;
-align-items:center;
-border-top:1px solid #dfe2df;
-border-bottom:1px solid #dfe2df;
-padding:30px 0
-}
-
-.pricing-row h3{
-font-size:1.4rem;
-letter-spacing:-.035em;
-margin-bottom:8px
-}
-
-.pricing-row p{
-color:var(--muted);
-font-size:.9rem;
-max-width:560px
-}
-
-.price-action{
-justify-self:end;
-text-align:right
-}
-
-.price-action strong{
-display:block;
-font:700 1.15rem "Manrope"
-}
-
-.price-action span{
-font-size:.76rem;
-color:var(--muted)
-}
-
-/* CONTACT */
-
-.contact{padding:86px 0}
-
-.contact-panel{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:35px;
-padding:35px 0;
-border-top:1px solid var(--line);
-border-bottom:1px solid var(--line)
-}
-
-.contact-panel h2{
-font-size:clamp(2rem,4vw,3.4rem);
-letter-spacing:-.055em;
-line-height:1.12;
-margin-top:10px
-}
-
-.contact-panel p{
-color:var(--muted);
-font-size:.9rem;
-margin-top:12px
-}
-
-/* FOOTER */
-
-footer{
-border-top:1px solid var(--line);
-padding:27px 0
-}
-
-.footer-inner{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:20px;
-flex-wrap:wrap
-}
-
-.footer-meta{
-color:#777e79;
-font-size:.74rem
-}
-
-.footer-links{
-display:flex;
-gap:20px;
-color:#565d58;
-font-size:.77rem
-}
-
-/* TABLET */
-
-@media(max-width:850px){
-
-.hero-grid,.collab-grid{
-grid-template-columns:1fr;
-gap:36px
-}
-
-.hero{padding-top:65px}
-
-.hero-image img{height:350px}
-
-.section-head{display:block}
-
-.section-head p{margin-top:15px}
-
-.service-grid{
-grid-template-columns:repeat(2,minmax(0,1fr))
-}
-
-.collab-image img{height:330px}
-
-}
-
-/* MOBILE */
-
-@media(max-width:640px){
-
-.wrap{width:calc(100% - 36px)}
-
-header{height:68px}
-
-.links{
-display:none;
-position:absolute;
-top:68px;
-left:0;
-right:0;
-background:white;
-border-bottom:1px solid var(--line);
-padding:20px 22px;
-flex-direction:column;
-align-items:flex-start
-}
-
-.links.open{display:flex}
-
-.menu{display:block}
-
-.nav-cta{display:none}
-
-.hero{padding:52px 0 48px}
-
-.hero-grid{gap:28px}
-
-h1{
-font-size:clamp(2.65rem,11.5vw,4rem);
-line-height:1.06;
-margin:16px 0
-}
-
-.hero-copy{
-font-size:.93rem;
-line-height:1.75
-}
-
-.hero-image img{
-height:260px
-}
-
-/* Text remains below image on mobile */
-
-.image-note{
-position:relative;
-left:auto;
-bottom:auto;
-width:100%;
-max-width:none;
-margin-top:0;
-padding:17px 16px
-}
-
-.image-note strong{font-size:.91rem}
-
-.image-note span{font-size:.76rem}
-
-.trustline-inner{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:10px
-}
-
-section{padding:65px 0}
-
-.section-head{margin-bottom:26px}
-
-.section-head h2{
-font-size:clamp(1.9rem,8vw,2.8rem)
-}
-
-.service-grid{grid-template-columns:1fr}
-
-.service{
-min-height:0;
-padding:22px 20px
-}
-
-.service-trigger{margin-top:16px}
-
-.service-trigger h3{font-size:1.08rem}
-
-.service-summary{font-size:.84rem}
-
-.service-details-content{margin-top:15px}
-
-.collab-image img{height:245px}
-
-.process-grid{
-grid-template-columns:1fr;
-gap:24px
-}
-
-.process-item{padding-top:16px}
-
-.work-grid{
-grid-template-columns:1fr;
-gap:14px
-}
-
-.work-card,.work-card img{
-min-height:210px;
-height:210px
-}
-
-.pricing-row{
-grid-template-columns:1fr;
-gap:20px
-}
-
-.price-action{
-justify-self:start;
-text-align:left
-}
-
-.contact{padding:65px 0}
-
-.contact-panel{
-display:block;
-padding:26px 0
-}
-
-.contact-panel .button{margin-top:22px}
-
-.footer-inner{
-align-items:flex-start;
-flex-direction:column
-}
-
-.footer-links{flex-wrap:wrap}
-
-}
-
-@media(prefers-reduced-motion:reduce){
-
-html{scroll-behavior:auto}
-
-*,*:before,*:after{
-transition:none!important
-}
-
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="DAEMIOWALL builds collaborative AI agents that simplify human work while keeping people involved, capable, and in control.">
+  <title>DAEMIOWALL — Human + AI Collaboration</title>
+  <style>
+    :root {
+      --ink: #151719;
+      --muted: #62696e;
+      --line: #e7e9e9;
+      --paper: #ffffff;
+      --soft: #f5f6f5;
+      --bronze: #a77b48;
+      --bronze-dark: #805b32;
+      --max: 1160px;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(20,23,25,.08);
+    }
+    .nav { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:850; letter-spacing:.12em; font-size:15px; }
+    .brand-mark {
+      width:35px; height:35px; border:1.5px solid var(--bronze); border-radius:50%;
+      display:grid; place-items:center; color:var(--bronze); font-size:13px; letter-spacing:0;
+    }
+    .nav-links { display:flex; align-items:center; gap:28px; color:#4c5357; font-size:13px; font-weight:650; }
+    .nav-links a:hover { color:var(--bronze-dark); }
+    .nav-cta, .button {
+      display:inline-flex; justify-content:center; align-items:center; gap:9px;
+      padding:12px 18px; border-radius:999px; font-size:13px; font-weight:750;
+      border:1px solid var(--ink); background:var(--ink); color:#fff; cursor:pointer;
+      transition:transform .2s, background .2s;
+    }
+    .nav-cta:hover, .button:hover { transform:translateY(-2px); background:#303538; }
+    .button.light { background:#fff; color:var(--ink); border-color:#d9dddd; }
+    .button.light:hover { background:var(--soft); }
+    .hero { padding:94px 0 72px; overflow:hidden; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; color:var(--bronze-dark); font-size:11px; font-weight:850; letter-spacing:.16em; text-transform:uppercase; }
+    .eyebrow:before { content:""; width:24px; height:1px; background:var(--bronze); }
+    h1 { max-width:850px; margin:22px 0 22px; font-size:clamp(45px,7.2vw,84px); line-height:1.02; letter-spacing:-.065em; font-weight:780; }
+    h1 span { color:var(--bronze); }
+    .hero-copy { max-width:650px; color:var(--muted); font-size:clamp(16px,1.8vw,19px); }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .hero-note { margin-top:52px; display:flex; align-items:center; gap:12px; color:#747b7f; font-size:12px; }
+    .dot { width:8px; height:8px; border-radius:50%; background:#9a784e; box-shadow:0 0 0 5px #f3eee7; }
+    .hero-panel {
+      margin-top:68px; border:1px solid var(--line); border-radius:28px; padding:28px;
+      background:linear-gradient(135deg,#fafafa,#f2f3f2); display:grid;
+      grid-template-columns:1.05fr .95fr; gap:26px; align-items:center;
+    }
+    .panel-copy h2 { font-size:clamp(25px,3vw,37px); line-height:1.15; letter-spacing:-.04em; margin:12px 0; }
+    .panel-copy p { color:var(--muted); max-width:440px; margin:0; }
+    .collab-visual {
+      min-height:245px; display:flex; align-items:center; justify-content:center; gap:15px;
+      position:relative; border-radius:20px; background:#fff; border:1px solid #e9e9e7; padding:20px;
+    }
+    .participant { width:36%; text-align:center; }
+    .orb {
+      width:86px; height:86px; margin:0 auto 13px; border-radius:26px; display:grid; place-items:center;
+      background:#f1f2f1; border:1px solid #e2e4e3; font-size:32px;
+    }
+    .participant.ai .orb { color:var(--bronze-dark); background:#f6f0e8; border-color:#eadcc9; }
+    .participant strong { display:block; font-size:13px; }
+    .participant small { color:var(--muted); font-size:11px; }
+    .plus { color:var(--bronze); font-size:24px; font-weight:300; }
+    section { padding:82px 0; }
+    .section-head { max-width:690px; margin-bottom:36px; }
+    .section-head h2 { font-size:clamp(32px,4vw,48px); letter-spacing:-.055em; line-height:1.1; margin:13px 0; }
+    .section-head p { color:var(--muted); font-size:16px; margin:0; }
+    .principles { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+    .principle { border:1px solid var(--line); border-radius:18px; padding:20px 17px; min-height:180px; }
+    .principle .num { color:var(--bronze); font-size:12px; font-weight:850; letter-spacing:.1em; }
+    .principle h3 { margin:20px 0 7px; font-size:17px; letter-spacing:-.025em; }
+    .principle p { color:var(--muted); font-size:12px; margin:0; line-height:1.55; }
+    .soft-section { background:var(--soft); }
+    .workflow { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; counter-reset:steps; }
+    .step { background:#fff; border:1px solid #e8eae9; border-radius:18px; padding:22px; }
+    .step:before { counter-increment:steps; content:"0" counter(steps); color:var(--bronze); font-size:12px; font-weight:850; letter-spacing:.1em; }
+    .step h3 { font-size:17px; margin:17px 0 7px; }
+    .step p { color:var(--muted); font-size:13px; margin:0; }
+    .agents { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; }
+    .agent { border:1px solid var(--line); border-radius:17px; padding:19px; }
+    .agent-icon { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:#f5f0e9; color:var(--bronze-dark); font-size:18px; }
+    .agent h3 { font-size:15px; margin:15px 0 5px; }
+    .agent p { font-size:12px; color:var(--muted); margin:0; }
+    .promise { background:var(--ink); color:#fff; border-radius:28px; padding:48px; display:grid; grid-template-columns:1fr auto; gap:30px; align-items:center; }
+    .promise h2 { font-size:clamp(30px,4vw,48px); line-height:1.08; letter-spacing:-.05em; margin:12px 0; max-width:700px; }
+    .promise p { color:#c3c8c9; max-width:650px; margin:0; }
+    .promise .eyebrow { color:#d2b38b; }
+    .promise-mark { width:105px; height:105px; border:1px solid #806b53; border-radius:50%; display:grid; place-items:center; color:#d2b38b; font-size:35px; }
+    .footer { padding:30px 0; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
+    .footer-inner { display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+    @media (max-width:850px) {
+      .nav-links { display:none; }
+      .hero-panel { grid-template-columns:1fr; }
+      .principles { grid-template-columns:repeat(2,1fr); }
+      .workflow { grid-template-columns:repeat(2,1fr); }
+      .agents { grid-template-columns:repeat(2,1fr); }
+    }
+    @media (max-width:520px) {
+      .container { width:min(100% - 30px,var(--max)); }
+      .nav { min-height:66px; }
+      .nav-cta { padding:10px 13px; font-size:11px; }
+      .hero { padding:65px 0 48px; }
+      .hero-panel { padding:19px; margin-top:45px; }
+      .collab-visual { min-height:205px; gap:7px; padding:12px; }
+      .orb { width:66px; height:66px; border-radius:20px; font-size:26px; }
+      section { padding:62px 0; }
+      .principles { grid-template-columns:1fr 1fr; }
+      .principle { min-height:165px; padding:16px 13px; }
+      .workflow { grid-template-columns:1fr; }
+      .agents { grid-template-columns:1fr 1fr; gap:9px; }
+      .agent { padding:14px; }
+      .promise { padding:29px 23px; grid-template-columns:1fr; }
+      .promise-mark { width:68px; height:68px; font-size:25px; }
+    }
+
+    /* DAEMIO website AI guide */
+    .daemio-launcher {
+      position:fixed; right:24px; bottom:22px; z-index:50; border:0; border-radius:999px;
+      background:var(--ink); color:#fff; padding:14px 19px; display:flex; align-items:center; gap:10px;
+      box-shadow:0 12px 35px rgba(0,0,0,.2); cursor:pointer; font-size:13px; font-weight:800;
+    }
+    .daemio-launcher .guide-dot { width:9px; height:9px; background:#c69b68; border-radius:50%; box-shadow:0 0 0 4px rgba(198,155,104,.16); }
+    .daemio-chat {
+      position:fixed; right:24px; bottom:84px; z-index:51; width:min(390px,calc(100vw - 28px)); height:min(570px,calc(100vh - 120px));
+      display:none; flex-direction:column; overflow:hidden; border:1px solid #e5e5e2; border-radius:22px; background:#fff;
+      box-shadow:0 22px 70px rgba(0,0,0,.2);
+    }
+    .daemio-chat.open { display:flex; }
+    .daemio-chat-head { padding:17px 18px; background:#17191a; color:#fff; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .daemio-chat-brand { display:flex; align-items:center; gap:11px; }
+    .daemio-chat-mark { width:36px; height:36px; border:1px solid #b58a5a; color:#d4b18a; border-radius:50%; display:grid; place-items:center; font-weight:800; }
+    .daemio-chat-head strong { display:block; font-size:13px; letter-spacing:.04em; }
+    .daemio-chat-head small { display:block; color:#c4c7c7; font-size:11px; margin-top:2px; }
+    .daemio-close { border:0; color:#fff; background:transparent; font-size:24px; cursor:pointer; line-height:1; padding:3px 6px; }
+    .daemio-messages { flex:1; overflow-y:auto; padding:17px; background:#f7f7f5; display:flex; flex-direction:column; gap:11px; }
+    .daemio-message { max-width:88%; padding:11px 13px; border-radius:14px; font-size:13px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .daemio-message.bot { align-self:flex-start; background:#fff; border:1px solid #e8e8e5; color:#252829; border-bottom-left-radius:5px; }
+    .daemio-message.user { align-self:flex-end; background:#202426; color:#fff; border-bottom-right-radius:5px; }
+    .daemio-message.status { align-self:flex-start; color:#737a7d; background:transparent; padding:2px 4px; font-size:11px; }
+    .daemio-chat-form { display:flex; gap:8px; padding:12px; border-top:1px solid #e8e8e5; background:#fff; }
+    .daemio-chat-form input { min-width:0; flex:1; border:1px solid #dfe2e1; border-radius:999px; padding:12px 14px; outline:none; font:inherit; font-size:13px; }
+    .daemio-chat-form input:focus { border-color:var(--bronze); box-shadow:0 0 0 3px rgba(167,123,72,.12); }
+    .daemio-send { border:0; border-radius:50%; width:44px; height:44px; flex:0 0 44px; background:var(--bronze-dark); color:#fff; font-size:18px; cursor:pointer; }
+    .daemio-send:disabled { opacity:.5; cursor:wait; }
+    .daemio-chat-foot { padding:0 15px 10px; color:#8a8f91; background:#fff; font-size:10px; }
+    @media (max-width:520px) { .daemio-launcher { right:14px; bottom:14px; } .daemio-chat { right:14px; bottom:76px; height:min(570px,calc(100vh - 100px)); } }
+  </style>
 </head>
-
 <body>
-
-<header>
-<div class="wrap nav">
-
-<a class="brand" href="#top">
-<span class="brand-symbol">D</span>DAEMIOWALL
-</a>
-
-<nav class="links" id="site-nav" aria-label="Main navigation">
-<a href="#services">Services</a>
-<a href="#collaboration">Collaboration</a>
-<a href="#work">Our work</a>
-<a href="#pricing">Pricing</a>
-<a href="#contact">Contact</a>
-</nav>
-
-<a class="nav-cta" href="#contact">Discuss a project ↗</a>
-
-<button class="menu" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">
-Menu
-</button>
-
-</div>
-</header>
-
-<main id="top">
-
-<!-- HERO -->
-
-<section class="hero">
-<div class="wrap hero-grid">
-
-<div>
-
-<div class="kicker">Human + AI collaboration</div>
-
-<h1>
-People imagine.<br>
-AI expands.<br>
-<span>We build.</span>
-</h1>
-
-<p class="hero-copy">
-DAEMIOWALL partners human expertise with intelligent technology to create custom AI agents, websites, applications and prototypes — designed around real goals and real people.
-</p>
-
-<div class="hero-actions">
-<a class="button" href="#contact">
-Start a conversation <span>↗</span>
-</a>
-<a class="inline-link" href="#services">
-Explore what we create
-</a>
-</div>
-
-</div>
-
-<div class="hero-image">
-
-<img
-src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85"
-alt="People collaborating around a table in a modern workspace"
->
-
-<!-- Separate text area: no image overlap -->
-
-<div class="image-note">
-<strong>Human insight. AI capability.</strong>
-<span>One team, working toward a meaningful outcome.</span>
-</div>
-
-</div>
-
-</div>
-</section>
-
-<div class="trustline">
-<div class="wrap trustline-inner">
-<span><b>01</b> Custom AI agent development</span>
-<span><b>02</b> Website creation</span>
-<span><b>03</b> Application development</span>
-<span><b>04</b> Prototype development</span>
-</div>
-</div>
-
-<!-- SERVICES -->
-
-<section class="services" id="services">
-
-<div class="wrap">
-
-<div class="section-head">
-<div>
-<div class="kicker">What we do</div>
-<h2>Technology shaped around your ambition.</h2>
-</div>
-
-<p>
-We work with organisations and individuals to plan and build digital solutions. Our team combines human understanding with AI-assisted development to move from a clear brief to a considered result.
-</p>
-</div>
-
-<div class="service-grid" id="service-grid">
-
-<!-- SERVICE 01 -->
-
-<article class="service">
-
-<span class="service-no">01 / INTELLIGENCE</span>
-
-<button class="service-trigger"
-type="button"
-aria-expanded="false"
-aria-controls="service-detail-1">
-
-<h3>Custom AI Agents</h3>
-<span class="service-chevron" aria-hidden="true">+</span>
-
-</button>
-
-<p class="service-summary">
-Purpose-built AI agents designed around your workflows, business needs and specific use cases.
-</p>
-
-<div class="service-details" id="service-detail-1" aria-hidden="true">
-<div class="service-details-inner">
-<div class="service-details-content">
-
-<h4>What we provide</h4>
-
-<ul>
-<li>Custom AI agent development</li>
-<li>Voice-enabled AI assistants</li>
-<li>Multi-language communication</li>
-<li>Autonomous workflow execution</li>
-<li>AI-powered coding and file creation</li>
-<li>Multiple specialized AI agents</li>
-<li>Tool and API integrations</li>
-<li>Human approval for sensitive actions</li>
-</ul>
-
-<a class="service-enquiry" href="#contact">
-Discuss an AI agent project ↗
-</a>
-
-</div>
-</div>
-</div>
-
-</article>
-
-<!-- SERVICE 02 -->
-
-<article class="service">
-
-<span class="service-no">02 / WEB</span>
-
-<button class="service-trigger"
-type="button"
-aria-expanded="false"
-aria-controls="service-detail-2">
-
-<h3>Website Development</h3>
-<span class="service-chevron" aria-hidden="true">+</span>
-
-</button>
-
-<p class="service-summary">
-Professional, responsive websites that communicate your brand and support your goals.
-</p>
-
-<div class="service-details" id="service-detail-2" aria-hidden="true">
-<div class="service-details-inner">
-<div class="service-details-content">
-
-<h4>What we provide</h4>
-
-<ul>
-<li>Business and corporate websites</li>
-<li>Startup websites</li>
-<li>Portfolio websites</li>
-<li>E-commerce websites</li>
-<li>Responsive web design</li>
-<li>Frontend and backend development</li>
-<li>Database integration</li>
-<li>Domain and hosting integration</li>
-<li>Website deployment</li>
-</ul>
-
-<a class="service-enquiry" href="#contact">
-Discuss a website project ↗
-</a>
-
-</div>
-</div>
-</div>
-
-</article>
-
-<!-- SERVICE 03 -->
-
-<article class="service">
-
-<span class="service-no">03 / APPLICATIONS</span>
-
-<button class="service-trigger"
-type="button"
-aria-expanded="false"
-aria-controls="service-detail-3">
-
-<h3>Mobile & Web Apps</h3>
-<span class="service-chevron" aria-hidden="true">+</span>
-
-</button>
-
-<p class="service-summary">
-Useful application experiences planned and developed for the people who will use them.
-</p>
-
-<div class="service-details" id="service-detail-3" aria-hidden="true">
-<div class="service-details-inner">
-<div class="service-details-content">
-
-<h4>What we provide</h4>
-
-<ul>
-<li>Android applications</li>
-<li>Web applications</li>
-<li>Business management applications</li>
-<li>AI-powered applications</li>
-<li>User authentication systems</li>
-<li>Database systems</li>
-<li>Real-time dashboards</li>
-<li>Third-party API integrations</li>
-</ul>
-
-<a class="service-enquiry" href="#contact">
-Discuss an application project ↗
-</a>
-
-</div>
-</div>
-</div>
-
-</article>
-
-<!-- SERVICE 04 -->
-
-<article class="service">
-
-<span class="service-no">04 / PROTOTYPING</span>
-
-<button class="service-trigger"
-type="button"
-aria-expanded="false"
-aria-controls="service-detail-4">
-
-<h3>Prototypes & MVPs</h3>
-<span class="service-chevron" aria-hidden="true">+</span>
-
-</button>
-
-<p class="service-summary">
-Turn an early concept into a demonstrable prototype and validate the direction before scaling.
-</p>
-
-<div class="service-details" id="service-detail-4" aria-hidden="true">
-<div class="service-details-inner">
-<div class="service-details-content">
-
-<h4>What we provide</h4>
-
-<ul>
-<li>Idea validation</li>
-<li>UI and UX prototyping</li>
-<li>Functional demonstrations</li>
-<li>Early-stage product development</li>
-<li>Feature testing</li>
-<li>User feedback integration</li>
-<li>Product improvement</li>
-<li>MVP development</li>
-</ul>
-
-<a class="service-enquiry" href="#contact">
-Discuss a prototype project ↗
-</a>
-
-</div>
-</div>
-</div>
-
-</article>
-
-<!-- SERVICE 05 -->
-
-<article class="service">
-
-<span class="service-no">05 / INTEGRATION</span>
-
-<button class="service-trigger"
-type="button"
-aria-expanded="false"
-aria-controls="service-detail-5">
-
-<h3>AI Integration & Automation</h3>
-<span class="service-chevron" aria-hidden="true">+</span>
-
-</button>
-
-<p class="service-summary">
-Connect AI capabilities with existing products and processes to reduce repetitive work.
-</p>
-
-<div class="service-details" id="service-detail-5" aria-hidden="true">
-<div class="service-details-inner">
-<div class="service-details-content">
-
-<h4>What we provide</h4>
-
-<ul>
-<li>AI API integration</li>
-<li>Business workflow automation</li>
-<li>Document processing</li>
-<li>Automated reporting</li>
-<li>Customer support automation</li>
-<li>Database integration</li>
-<li>Email and calendar integrations</li>
-<li>Connecting existing applications</li>
-</ul>
-
-<a class="service-enquiry" href="#contact">
-Discuss an integration project ↗
-</a>
-
-</div>
-</div>
-</div>
-
-</article>
-
-<!-- SERVICE 06 -->
-
-<article class="service">
-
-<span class="service-no">ALSO AVAILABLE</span>
-
-<button class="service-trigger"
-type="button"
-aria-expanded="false"
-aria-controls="service-detail-6">
-
-<h3>Free Digital Resources</h3>
-<span class="service-chevron" aria-hidden="true">+</span>
-
-</button>
-
-<p class="service-summary">
-Explore selected free tools and resources that help you learn, experiment and get started.
-</p>
-
-<div class="service-details" id="service-detail-6" aria-hidden="true">
-<div class="service-details-inner">
-<div class="service-details-content">
-
-<h4>What we provide</h4>
-
-<ul>
-<li>Programming learning resources</li>
-<li>AI learning materials</li>
-<li>Developer tools</li>
-<li>Free project templates</li>
-<li>Technical documentation</li>
-<li>Beginner-friendly guides</li>
-<li>Educational resources</li>
-</ul>
-
-<a class="service-enquiry" href="#contact">
-Explore with DAEMIOWALL ↗
-</a>
-
-</div>
-</div>
-</div>
-
-</article>
-
-</div>
-</div>
-</section>
-
-<!-- COLLABORATION -->
-
-<section id="collaboration">
-
-<div class="wrap collab-grid">
-
-<div class="collab-image">
-<img
-src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=85"
-alt="A team sharing ideas and collaborating on a project">
-</div>
-
-<div class="collab-copy">
-
-<div class="kicker">How we work</div>
-
-<h2>Not AI instead of people. AI working with people.</h2>
-
-<p>
-We believe the strongest outcomes come from combining human judgement, creativity and accountability with the speed and capabilities of AI.
-</p>
-
-<div class="points">
-
-<div class="point">
-<span>01</span>
-<div>
-<b>Understand the people and the problem</b>
-<small>We begin with your goals, context and requirements.</small>
-</div>
-</div>
-
-<div class="point">
-<span>02</span>
-<div>
-<b>Design and build together</b>
-<small>Our team uses the right mix of expertise and AI assistance.</small>
-</div>
-</div>
-
-<div class="point">
-<span>03</span>
-<div>
-<b>Review, refine and deliver</b>
-<small>We validate the work with you and agree the next steps.</small>
-</div>
-</div>
-
-</div>
-</div>
-</div>
-</section>
-
-<!-- PROCESS -->
-
-<section class="process">
-
-<div class="wrap">
-
-<div class="section-head">
-<div>
-<div class="kicker">From idea to outcome</div>
-<h2>A clear process. A shared direction.</h2>
-</div>
-
-<p>
-Every engagement is shaped around the project. We keep communication clear and involve you in important decisions throughout.
-</p>
-</div>
-
-<div class="process-grid">
-
-<article class="process-item">
-<div class="num">01</div>
-<h3>Discover</h3>
-<p>We understand the challenge, intended users, scope and desired outcome.</p>
-</article>
-
-<article class="process-item">
-<div class="num">02</div>
-<h3>Design & develop</h3>
-<p>We shape the solution and build it through a collaborative, iterative process.</p>
-</article>
-
-<article class="process-item">
-<div class="num">03</div>
-<h3>Review & deliver</h3>
-<p>We test, refine and prepare the agreed deliverables for handover or launch.</p>
-</article>
-
-</div>
-</div>
-</section>
-
-<!-- OUR WORK -->
-
-<section id="work">
-
-<div class="wrap">
-
-<div class="section-head">
-<div>
-<div class="kicker">What we can bring to life</div>
-<h2>From intelligent systems to digital experiences.</h2>
-</div>
-
-<p>
-Different challenges call for different solutions. We help shape the right approach, whether the goal is an AI-powered workflow or a new digital product.
-</p>
-</div>
-
-<div class="work-grid">
-
-<article class="work-card">
-<img
-src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=85"
-alt="Modern robotics and artificial intelligence concept">
-<div class="work-caption">
-<b>Intelligent AI experiences</b>
-<span>Custom agents · AI integration</span>
-</div>
-</article>
-
-<article class="work-card">
-<img
-src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85"
-alt="Minimal modern workspace">
-<div class="work-caption">
-<b>Digital products and platforms</b>
-<span>Websites · Applications · Prototypes</span>
-</div>
-</article>
-
-</div>
-</div>
-</section>
-
-<!-- PRICING -->
-
-<section class="pricing" id="pricing">
-
-<div class="wrap">
-
-<div class="section-head">
-<div>
-<div class="kicker">Pricing & engagement</div>
-<h2>Clear scope. A quote built around your project.</h2>
-</div>
-
-<p>
-Projects differ in complexity, features and delivery requirements. We discuss your needs first, then provide a clear proposal before work begins.
-</p>
-</div>
-
-<div class="pricing-row">
-
-<div>
-<h3>Custom project pricing</h3>
-<p>
-For AI agents, websites, applications, prototypes and integrations. Scope, timeline and deliverables are agreed with you before development.
-</p>
-</div>
-
-<div class="price-action">
-<strong>Request a project quote</strong>
-<span>No hidden commitments · Scope agreed in advance</span>
-<div style="margin-top:15px">
-<a class="button" href="#contact">Discuss pricing ↗</a>
-</div>
-</div>
-
-</div>
-
-<div class="pricing-row">
-
-<div>
-<h3>Free tools & resources</h3>
-<p>
-Selected resources may be available to explore at no cost. Availability and usage details will be shown with each resource.
-</p>
-</div>
-
-<div class="price-action">
-<strong>Free resources</strong>
-<span>Learn · Explore · Experiment</span>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- CONTACT -->
-
-<section class="contact" id="contact">
-
-<div class="wrap contact-panel">
-
-<div>
-<div class="kicker">Let's work together</div>
-<h2>Have an idea worth building?</h2>
-<p>
-Tell us what you want to achieve. We'll explore how people and AI can bring it to life.
-</p>
-</div>
-
-<a class="button" href="mailto:hello@daemiowalltech.com">
-Contact DAEMIOWALL ↗
-</a>
-
-</div>
-</section>
-
-</main>
-
-<!-- FOOTER -->
-
-<footer>
-
-<div class="wrap footer-inner">
-
-<a class="brand" href="#top">
-<span class="brand-symbol">D</span>DAEMIOWALL
-</a>
-
-<div class="footer-meta">
-© <span id="year"></span> DAEMIOWALL. Human + AI collaboration.
-</div>
-
-<nav class="footer-links">
-<a href="#services">Services</a>
-<a href="#pricing">Pricing</a>
-<a href="#contact">Contact</a>
-</nav>
-
-</div>
-</footer>
-
-<script>
-
-/* CURRENT YEAR */
-
-document.getElementById("year").textContent =
-new Date().getFullYear();
-
-
-/* MOBILE NAVIGATION */
-
-const toggle = document.getElementById("menu-toggle");
-const nav = document.getElementById("site-nav");
-
-toggle.addEventListener("click", () => {
-
-const open = nav.classList.toggle("open");
-
-toggle.setAttribute("aria-expanded", String(open));
-
-});
-
-nav.querySelectorAll("a").forEach(link => {
-
-link.addEventListener("click", () => {
-
-nav.classList.remove("open");
-
-toggle.setAttribute("aria-expanded", "false");
-
-});
-
-});
-
-
-/* INTERACTIVE SERVICE ACCORDION */
-
-const services = document.querySelectorAll(".service");
-
-services.forEach(service => {
-
-const trigger = service.querySelector(".service-trigger");
-const details = service.querySelector(".service-details");
-
-trigger.addEventListener("click", () => {
-
-const isCurrentlyOpen = service.classList.contains("open");
-
-/* Close every service */
-
-services.forEach(item => {
-
-item.classList.remove("open");
-
-const itemButton = item.querySelector(".service-trigger");
-const itemDetails = item.querySelector(".service-details");
-
-itemButton.setAttribute("aria-expanded", "false");
-itemDetails.setAttribute("aria-hidden", "true");
-
-});
-
-/* Open the selected service */
-
-if (!isCurrentlyOpen) {
-
-service.classList.add("open");
-
-trigger.setAttribute("aria-expanded", "true");
-
-details.setAttribute("aria-hidden", "false");
-
-}
-
-});
-
-});
-
-</script>
-
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="DAEMIOWALL home">
+        <span class="brand-mark">D</span><span>DAEMIOWALL</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#philosophy">Philosophy</a>
+        <a href="#collaboration">How it works</a>
+        <a href="#agents">AI agents</a>
+        <a href="#mission">Our mission</a>
+      </nav>
+      <button class="nav-cta" type="button" data-open-daemio>Meet DAEMIO <span>↗</span></button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Human + AI Collaboration</div>
+        <h1>People imagine.<br><span>AI expands.</span><br>We build.</h1>
+        <p class="hero-copy">
+          DAEMIOWALL creates collaborative AI agents that make work simpler while keeping people involved.
+          Our agents communicate, guide, assist and execute alongside humans—helping people achieve real outcomes
+          while continuing to develop their capabilities.
+        </p>
+        <div class="hero-actions">
+          <button class="button" type="button" data-open-daemio>Meet DAEMIO <span>↗</span></button>
+          <a class="button light" href="#agents">Explore agent roles</a>
+        </div>
+        <div class="hero-note"><span class="dot"></span> AI that supports human participation, learning and progress.</div>
+
+        <div class="hero-panel">
+          <div class="panel-copy">
+            <div class="eyebrow">A different approach to AI</div>
+            <h2>Make work easier.<br>Keep humans involved.</h2>
+            <p>AI can handle complex steps and reduce repetitive effort. People bring purpose, context, creativity and judgment. DAEMIO is designed to bring those strengths together.</p>
+          </div>
+          <div class="collab-visual" aria-label="Human and AI collaborating">
+            <div class="participant">
+              <div class="orb">◉</div>
+              <strong>Human</strong>
+              <small>Ideas · Judgment · Direction</small>
+            </div>
+            <div class="plus">+</div>
+            <div class="participant ai">
+              <div class="orb">✳</div>
+              <strong>AI Agent</strong>
+              <small>Support · Guidance · Execution</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="philosophy">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Our principles</div>
+          <h2>Technology should strengthen human capability.</h2>
+          <p>Our approach is not automation at any cost. It is thoughtful collaboration that makes work more manageable and gives people meaningful ways to participate.</p>
+        </div>
+        <div class="principles">
+          <article class="principle"><div class="num">01 / SIMPLIFY</div><h3>Reduce friction</h3><p>Make complicated tasks easier to understand and manage.</p></article>
+          <article class="principle"><div class="num">02 / PARTICIPATE</div><h3>Keep people involved</h3><p>Give humans meaningful choices and contributions throughout the work.</p></article>
+          <article class="principle"><div class="num">03 / COLLABORATE</div><h3>Share the work</h3><p>Let people and AI contribute according to their strengths.</p></article>
+          <article class="principle"><div class="num">04 / LEARN</div><h3>Build capability</h3><p>Explain, practise and provide feedback so people can improve.</p></article>
+          <article class="principle"><div class="num">05 / ACHIEVE</div><h3>Deliver outcomes</h3><p>Work toward useful results and verify what has actually been completed.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft-section" id="collaboration">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">How collaboration works</div>
+          <h2>One goal. Shared effort. Real progress.</h2>
+          <p>A DAEMIO agent should do more than return an answer. It should help the person understand the goal, take part in the process and move toward a verified result.</p>
+        </div>
+        <div class="workflow">
+          <article class="step"><h3>Understand</h3><p>The agent listens to the person's goal, context and constraints, then clarifies what matters.</p></article>
+          <article class="step"><h3>Share the plan</h3><p>It proposes a clear plan and identifies where human input, decisions or practice are useful.</p></article>
+          <article class="step"><h3>Work together</h3><p>The agent handles suitable tasks, guides the person and invites meaningful participation.</p></article>
+          <article class="step"><h3>Verify and improve</h3><p>Both review the outcome. The agent explains issues and offers feedback for the next attempt.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="agents">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">The DAEMIO vision</div>
+          <h2>Specialized agents. One collaboration philosophy.</h2>
+          <p>DAEMIO Master AI is envisioned as the central engine for creating and managing specialized agents. Each agent has a defined purpose and follows the same human-participation principles.</p>
+        </div>
+        <div class="agents">
+          <article class="agent"><div class="agent-icon">⌘</div><h3>Development Agent</h3><p>Builds software with people and explains technical choices.</p></article>
+          <article class="agent"><div class="agent-icon">◎</div><h3>Business Agent</h3><p>Helps people examine opportunities and plan practical work.</p></article>
+          <article class="agent"><div class="agent-icon">⌕</div><h3>Research Agent</h3><p>Finds and organizes evidence for human evaluation.</p></article>
+          <article class="agent"><div class="agent-icon">✧</div><h3>Learning Agent</h3><p>Supports practice, understanding and skill development.</p></article>
+          <article class="agent"><div class="agent-icon">◇</div><h3>Creative Agent</h3><p>Explores concepts and develops creative work with people.</p></article>
+          <article class="agent"><div class="agent-icon">▦</div><h3>Data Agent</h3><p>Helps interpret information and understand findings.</p></article>
+          <article class="agent"><div class="agent-icon">↗</div><h3>Project Agent</h3><p>Helps organize priorities, tasks and project progress.</p></article>
+          <article class="agent"><div class="agent-icon">✓</div><h3>Testing Agent</h3><p>Checks work, reports issues and supports improvements.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft-section" id="mission">
+      <div class="container">
+        <div class="promise">
+          <div>
+            <div class="eyebrow">Our mission</div>
+            <h2>We build AI that builds human capabilities.</h2>
+            <p>DAEMIOWALL aims to make work simpler without making human participation unnecessary. We believe people should be able to use AI, learn with it, guide it and grow alongside it.</p>
+          </div>
+          <div class="promise-mark" aria-hidden="true">D</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <section class="daemio-chat" id="daemioChat" role="dialog" aria-label="Meet DAEMIO AI Guide" aria-modal="false">
+    <div class="daemio-chat-head">
+      <div class="daemio-chat-brand"><div class="daemio-chat-mark">D</div><div><strong>DAEMIO</strong><small>Your AI Guide to DAEMIOWALL</small></div></div>
+      <button class="daemio-close" id="daemioClose" type="button" aria-label="Close DAEMIO">×</button>
+    </div>
+    <div class="daemio-messages" id="daemioMessages" aria-live="polite">
+      <div class="daemio-message bot">Welcome to DAEMIOWALL. I'm DAEMIO, your AI guide. I can introduce our company, explain our AI collaboration approach and help you understand our services. What would you like to know?</div>
+    </div>
+    <form class="daemio-chat-form" id="daemioForm">
+      <input id="daemioInput" type="text" maxlength="4000" placeholder="Ask DAEMIO about our company..." autocomplete="off" aria-label="Your message" required>
+      <button class="daemio-send" id="daemioSend" type="submit" aria-label="Send message">➤</button>
+    </form>
+    <div class="daemio-chat-foot">AI-generated guidance. Please avoid sharing passwords or confidential information.</div>
+  </section>
+  <button class="daemio-launcher" id="daemioLauncher" type="button" aria-controls="daemioChat" aria-expanded="false"><span class="guide-dot"></span> Meet DAEMIO <span>↗</span></button>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong style="color:#151719;letter-spacing:.12em">DAEMIOWALL</strong> · Human + AI Collaboration</div>
+      <div>People imagine. AI expands. We build.</div>
+      <div>© <span id="year"></span> DAEMIOWALL. All rights reserved.</div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // LOCAL TEST: keep http://127.0.0.1:8000 while testing on the same computer.
+    // LIVE WEBSITE: replace this with the public HTTPS URL of your deployed FastAPI backend.
+    // Do not put your AI provider API key in this file.
+    const DAEMIO_BACKEND_URL = "http://127.0.0.1:8000";
+
+    const chatPanel = document.getElementById("daemioChat");
+    const launcher = document.getElementById("daemioLauncher");
+    const closeButton = document.getElementById("daemioClose");
+    const chatForm = document.getElementById("daemioForm");
+    const chatInput = document.getElementById("daemioInput");
+    const sendButton = document.getElementById("daemioSend");
+    const messages = document.getElementById("daemioMessages");
+    let daemioConversationId = null;
+
+    function openDaemio() {
+      chatPanel.classList.add("open");
+      launcher.setAttribute("aria-expanded", "true");
+      chatInput.focus();
+    }
+    function closeDaemio() {
+      chatPanel.classList.remove("open");
+      launcher.setAttribute("aria-expanded", "false");
+    }
+    function addDaemioMessage(text, who) {
+      const item = document.createElement("div");
+      item.className = "daemio-message " + who;
+      item.textContent = text;
+      messages.appendChild(item);
+      messages.scrollTop = messages.scrollHeight;
+      return item;
+    }
+    document.querySelectorAll("[data-open-daemio]").forEach(button => button.addEventListener("click", openDaemio));
+    launcher.addEventListener("click", () => chatPanel.classList.contains("open") ? closeDaemio() : openDaemio());
+    closeButton.addEventListener("click", closeDaemio);
+
+    chatForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      const message = chatInput.value.trim();
+      if (!message || sendButton.disabled) return;
+      addDaemioMessage(message, "user");
+      chatInput.value = "";
+      sendButton.disabled = true;
+      const waiting = addDaemioMessage("DAEMIO is preparing a response…", "status");
+      try {
+        const response = await fetch(DAEMIO_BACKEND_URL.replace(/\/$/, "") + "/website-agent/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message, conversation_id: daemioConversationId })
+        });
+        const data = await response.json().catch(() => ({}));
+        waiting.remove();
+        if (!response.ok) {
+          throw new Error(data.detail || data.error || ("Backend returned HTTP " + response.status));
+        }
+        if (data.conversation_id) daemioConversationId = data.conversation_id;
+        const reply = data.reply || data.response || data.message;
+        if (typeof reply !== "string" || !reply.trim()) throw new Error("The backend returned no assistant reply.");
+        addDaemioMessage(reply, "bot");
+      } catch (error) {
+        waiting.remove();
+        addDaemioMessage("I couldn't connect to the DAEMIO service. Please try again in a moment. If this continues, the website backend URL or server configuration may need checking.", "bot");
+        console.error("DAEMIO website assistant error:", error);
+      } finally {
+        sendButton.disabled = false;
+        chatInput.focus();
+      }
+    });
+  </script>
 </body>
 </html>
