@@ -1,589 +1,284 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f6f2">
-<title>DAEMIOWALL | Human + AI Collaboration</title>
-
+<meta name="description" content="DAEMIOWALL — Human + AI collaboration for custom AI agents, website creation, applications and ideas.">
+<title>DAEMIOWALL — Human + AI Collaboration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#f7f6f2;
-  --white:#ffffff;
-  --ink:#171a1d;
-  --muted:#777b80;
-  --bronze:#a77b4b;
-  --line:#e7e3dc;
-  --dark:#202326;
-  --soft:#eeeae2;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
- font-family:Inter,Arial,sans-serif;
- background:var(--bg);
- color:var(--ink);
- line-height:1.6;
-}
-a{text-decoration:none;color:inherit}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-.container{width:min(1180px,92%);margin:auto}
-nav{
- position:sticky;top:0;z-index:20;
- background:rgba(255,255,255,.94);
- backdrop-filter:blur(14px);
- border-bottom:1px solid var(--line);
-}
-.nav-inner{
- display:flex;align-items:center;justify-content:space-between;
- min-height:76px;gap:20px;
-}
-.logo{font-size:23px;font-weight:850;letter-spacing:2px}
-.logo span{color:var(--bronze)}
-.nav-links{display:flex;gap:24px;font-size:13px;color:#555}
-.nav-links a:hover{color:var(--bronze)}
-.nav-btn,.primary{
- border:0;background:var(--dark);color:white;
- padding:12px 19px;border-radius:5px;
- font-weight:650;
-}
-.primary:hover,.nav-btn:hover{background:var(--bronze)}
-.menu{display:none;background:none;border:0;font-size:25px}
-.hero{padding:76px 0 65px}
-.hero-grid{
- display:grid;grid-template-columns:1fr 1fr;
- align-items:center;gap:50px;
-}
-.eyebrow{
- color:var(--bronze);font-size:12px;
- font-weight:800;letter-spacing:2px;
- text-transform:uppercase;
-}
-h1{
- font-size:clamp(39px,5.5vw,68px);
- line-height:1.08;letter-spacing:-2px;
- margin:20px 0;
-}
-h1 span{color:var(--bronze)}
-.hero p{color:var(--muted);max-width:530px;font-size:16px}
-.hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-.secondary{
- padding:12px 19px;border:1px solid #bbb5aa;
- background:transparent;border-radius:5px;
- font-weight:650;
-}
-.hero-image{
- height:470px;position:relative;
- border-radius:9px;overflow:hidden;
- background:#ddd;
-}
-.hero-image img{width:100%;height:100%;object-fit:cover}
-.image-caption{
- position:absolute;bottom:18px;left:18px;right:18px;
- background:rgba(20,22,24,.83);color:white;
- padding:17px;border-radius:5px;
-}
-.image-caption small{color:#d4b28b}
-.section{padding:78px 0}
-.section-head{margin-bottom:32px}
-.section-head h2{font-size:36px;letter-spacing:-1px;margin:9px 0}
-.section-head p{color:var(--muted);max-width:650px}
-.stats{
- display:grid;grid-template-columns:repeat(4,1fr);
- border:1px solid var(--line);background:white;
- margin-top:50px;
-}
-.stat{padding:23px;border-right:1px solid var(--line)}
-.stat:last-child{border:0}
-.stat strong{display:block;font-size:24px}
-.stat span{font-size:12px;color:var(--muted)}
-.feature-grid{
- display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
-}
-.feature{
- background:white;border:1px solid var(--line);
- border-radius:7px;overflow:hidden;
- transition:.25s;
-}
-.feature:hover{transform:translateY(-5px);box-shadow:0 15px 35px #0000000d}
-.feature img{width:100%;height:205px;object-fit:cover}
-.feature-body{padding:22px}
-.feature-number{color:var(--bronze);font-size:12px;font-weight:800}
-.feature h3{font-size:20px;margin:8px 0}
-.feature p{font-size:13px;color:var(--muted);min-height:65px}
-.feature ul{list-style:none;margin:15px 0;color:#555;font-size:12px}
-.feature li{padding:4px 0}
-.feature li:before{content:"✓ ";color:var(--bronze);font-weight:bold}
-.text-link{color:var(--bronze);font-weight:750;font-size:13px}
-.dark-section{background:var(--dark);color:white}
-.dark-section .section-head p{color:#b8b8b8}
-.workspace{
- display:grid;grid-template-columns:230px 1fr;
- background:#fff;color:var(--ink);
- border-radius:8px;overflow:hidden;
- border:1px solid #414448;
- min-height:440px;
-}
-.workspace-side{background:#f1f0ed;padding:22px}
-.workspace-brand{font-weight:850;letter-spacing:1px;margin-bottom:24px}
-.workspace-nav{display:grid;gap:8px}
-.workspace-nav button{
- text-align:left;padding:11px;border:0;
- background:transparent;border-radius:4px;color:#555;
-}
-.workspace-nav button.active{background:#ded7ca;color:#242424}
-.workspace-main{padding:28px;min-width:0}
-.workspace-main h3{font-size:25px;margin-bottom:7px}
-.workspace-main>p{color:var(--muted);font-size:13px}
-.panel{
- border:1px solid var(--line);border-radius:6px;
- padding:19px;margin-top:20px;
-}
-.panel label{display:block;font-size:12px;font-weight:750;margin-bottom:8px}
-.panel textarea,.panel input{
- width:100%;border:1px solid #ddd8cf;border-radius:5px;
- padding:12px;outline:none;background:white;
-}
-.panel textarea{min-height:85px;resize:vertical}
-.panel textarea:focus,.panel input:focus{border-color:var(--bronze)}
-.panel button{margin-top:12px}
-.output{
- margin-top:15px;padding:14px;background:#f5f3ef;
- border-left:3px solid var(--bronze);
- font-size:13px;white-space:pre-wrap;
-}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.chip{background:#eeeae2;padding:7px 11px;border-radius:20px;font-size:11px}
-.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.demo-card{padding:17px;border:1px solid var(--line);border-radius:6px}
-.demo-card strong{display:block;margin-bottom:5px}
-.demo-card p{font-size:12px;color:var(--muted)}
-.process{
- display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
-}
-.process-item{border-top:2px solid var(--bronze);padding:20px 5px}
-.process-item b{font-size:25px;color:var(--bronze)}
-.process-item h3{margin:10px 0}
-.process-item p{font-size:13px;color:var(--muted)}
-.collab{
- display:grid;grid-template-columns:1fr 1fr;gap:35px;
- align-items:center;
-}
-.collab img{width:100%;height:390px;object-fit:cover;border-radius:7px}
-.collab p{color:var(--muted);margin:14px 0}
-.collab ul{list-style:none;margin:20px 0}
-.collab li{padding:8px 0;border-bottom:1px solid var(--line)}
-.collab li:before{content:"✦ ";color:var(--bronze)}
-.cta{
- background:#eae5dc;padding:55px 30px;text-align:center;
- border-radius:7px;
-}
-.cta h2{font-size:34px;margin-bottom:10px}
-.cta p{color:#666;margin-bottom:22px}
-footer{background:#202326;color:white;padding:40px 0}
-.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer p{font-size:12px;color:#aaa}
-footer a{font-size:12px;color:#ddd;margin-left:15px}
-.modal{
- display:none;position:fixed;inset:0;z-index:50;
- background:#0009;align-items:center;justify-content:center;padding:20px;
-}
-.modal.show{display:flex}
-.modal-box{
- background:white;padding:28px;border-radius:8px;
- width:min(490px,100%);position:relative;
-}
-.modal-box h3{font-size:23px;margin-bottom:8px}
-.modal-box p{font-size:13px;color:var(--muted);margin-bottom:15px}
-.close{position:absolute;right:15px;top:10px;border:0;background:none;font-size:25px}
-@media(max-width:850px){
- .nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:20px;flex-direction:column}
- .nav-links.open{display:flex}
- .menu{display:block}
- .nav-btn{display:none}
- .hero-grid,.collab{grid-template-columns:1fr}
- .hero-image{height:330px}
- .feature-grid{grid-template-columns:repeat(2,1fr)}
- .workspace{grid-template-columns:1fr}
- .workspace-side{padding:15px}
- .workspace-nav{grid-template-columns:repeat(2,1fr)}
- .stats{grid-template-columns:repeat(2,1fr)}
- .stat:nth-child(2){border-right:0}
- .process{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:540px){
- .feature-grid,.demo-grid{grid-template-columns:1fr}
- .hero{padding-top:45px}
- .section{padding:55px 0}
- .workspace-main{padding:18px}
- .hero-image{height:280px}
- .stats{margin-top:30px}
-}
+:root{--ink:#171918;--muted:#686d68;--paper:#f7f6f2;--white:#fff;--bronze:#a87948;--bronze2:#d6b58d;--line:#e7e3dc;--dark:#202421;--green:#536b5b;--shadow:0 18px 55px rgba(31,34,30,.09);--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.6}h1,h2,h3,h4,.brand,.display{font-family:Manrope,sans-serif;letter-spacing:-.045em}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--bronze)}.section{padding:104px 0}.section-head{max-width:700px;margin-bottom:42px}.section-head h2{font-size:clamp(2.2rem,4.5vw,3.7rem);line-height:1.08;margin:12px 0 16px}.section-head p{color:var(--muted);font-size:1.03rem;max-width:620px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--ink);background:var(--ink);color:white;border-radius:999px;padding:13px 20px;font-weight:700;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);background:var(--bronze);border-color:var(--bronze)}.btn.light{background:transparent;color:var(--ink);border-color:#b9b8b1}.btn.light:hover{color:white}.btn.small{padding:9px 14px;font-size:.88rem}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(247,246,242,.9);position:sticky;top:0;z-index:20;backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:11px;font-size:1.1rem;font-weight:800;letter-spacing:.08em}.brand-mark{width:35px;height:35px;border:1px solid var(--bronze);border-radius:50%;display:grid;place-items:center;color:var(--bronze);font-size:.8rem}.nav{display:flex;align-items:center;gap:26px;font-size:.9rem;color:#505650}.nav a:hover{color:var(--bronze)}.nav-cta{padding:10px 16px;border-radius:99px;background:var(--dark);color:white!important}.menu-btn{display:none;background:none;border:0;font-size:1.5rem}.hero{padding:72px 0 58px}.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:54px;align-items:center}.hero h1{font-size:clamp(3.1rem,6.3vw,5.7rem);line-height:.99;margin:18px 0 22px;max-width:690px}.hero h1 span{color:var(--bronze)}.hero-copy{font-size:1.1rem;color:#626862;max-width:550px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.hero-visual{height:530px;position:relative;border-radius:28px;overflow:hidden;background:#d8d4cc;box-shadow:var(--shadow)}.hero-visual img{width:100%;height:100%;object-fit:cover;display:block}.hero-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,rgba(10,14,11,.64))}.visual-note{position:absolute;z-index:1;left:26px;right:26px;bottom:25px;color:white}.visual-note strong{display:block;font:700 1.5rem Manrope}.visual-note span{font-size:.9rem;color:#e6e6e2}.proofline{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:36px;color:#747a73;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}.proofline b{color:var(--bronze)}.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;overflow:hidden;white-space:nowrap;color:#656b65;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase}.ticker span{margin:0 20px}.ticker i{color:var(--bronze);font-style:normal}.intro-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}.intro-grid h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.08;margin:10px 0}.intro-grid p{color:var(--muted);font-size:1.04rem}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.25s;display:flex;flex-direction:column;min-height:420px}.feature-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#d1b28e}.feature-img{height:190px;overflow:hidden;background:#ddd}.feature-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.feature-card:hover img{transform:scale(1.045)}.feature-body{padding:23px;display:flex;flex-direction:column;flex:1}.feature-no{font-size:.7rem;letter-spacing:.14em;color:var(--bronze);font-weight:700}.feature-body h3{font-size:1.35rem;line-height:1.2;margin:10px 0}.feature-body p{font-size:.91rem;color:var(--muted);margin:0 0 20px}.feature-link{margin-top:auto;font-weight:700;font-size:.88rem;color:var(--bronze)}.dark-section{background:var(--dark);color:#f5f4ef}.dark-section .section-head p{color:#b5b9b3}.collab-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}.collab-image{height:440px;border-radius:24px;overflow:hidden}.collab-image img{width:100%;height:100%;object-fit:cover}.checklist{list-style:none;padding:0;margin:25px 0}.checklist li{padding:12px 0;border-bottom:1px solid #3c433d;color:#d7d9d4}.checklist li:before{content:"✓";color:var(--bronze2);margin-right:12px}.process{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.process article{padding:24px;border:1px solid var(--line);border-radius:18px;background:#fff}.process b{font:800 2.2rem Manrope;color:var(--bronze2)}.process h3{margin:8px 0;font-size:1.2rem}.process p{color:var(--muted);font-size:.92rem}.hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.hub-card{background:white;border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;gap:20px;align-items:flex-start}.hub-icon{width:48px;height:48px;flex:0 0 48px;border-radius:15px;background:#f2e9de;color:var(--bronze);display:grid;place-items:center;font-size:1.4rem}.hub-card h3{margin:0 0 8px}.hub-card p{margin:0;color:var(--muted);font-size:.92rem}.cta-band{background:#eee8df;border:1px solid #e2d7c9;border-radius:28px;padding:48px;display:flex;align-items:center;justify-content:space-between;gap:30px}.cta-band h2{font-size:clamp(2rem,4vw,3rem);line-height:1.05;margin:8px 0}.cta-band p{color:var(--muted);max-width:550px}.footer{background:#171b18;color:#d7dad4;padding:48px 0 28px}.footer-row{display:flex;justify-content:space-between;gap:30px;align-items:flex-start}.footer p{color:#aab0a8;max-width:400px;font-size:.9rem}.footer-links{display:flex;gap:20px;flex-wrap:wrap;font-size:.88rem}.copyright{border-top:1px solid #333a34;margin-top:34px;padding-top:20px;color:#929a91;font-size:.78rem}
+.modal{position:fixed;inset:0;background:rgba(13,17,14,.62);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modal-panel{width:min(650px,100%);max-height:92vh;overflow:auto;background:var(--paper);border-radius:24px;padding:28px;box-shadow:0 25px 80px #0004}.modal-top{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}.modal-top h2{margin:5px 0 12px;font-size:1.8rem}.close{border:0;background:#e9e5de;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1.2rem}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field.full{grid-column:1/-1}.field label{font-size:.83rem;font-weight:700}.field input,.field select,.field textarea,.api-input{width:100%;border:1px solid #d9d5cd;background:white;border-radius:11px;padding:12px 13px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--bronze);box-shadow:0 0 0 3px #a879481b}.field textarea{min-height:115px;resize:vertical}.form-note{font-size:.8rem;color:var(--muted)}.status-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:7px 11px;font-size:.78rem;color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%;background:#b9a17e}.dot.online{background:#3c9562}.workspace{background:#eeece6}.workspace-shell{display:grid;grid-template-columns:270px 1fr;gap:18px;align-items:start}.workspace-side,.workspace-main{background:white;border:1px solid var(--line);border-radius:20px;padding:22px}.workspace-side h3{margin:0 0 8px}.workspace-side p{font-size:.88rem;color:var(--muted)}.workspace-side label{display:block;font-size:.8rem;font-weight:700;margin:14px 0 6px}.workspace-side input,.workspace-side select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff}.workspace-main h3{margin:0}.workspace-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.mode-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}.mode-tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;font-size:.8rem;cursor:pointer}.mode-tabs button.active{background:var(--dark);color:white;border-color:var(--dark)}.chat-log{min-height:230px;max-height:440px;overflow:auto;border:1px solid var(--line);border-radius:15px;padding:15px;background:#fbfaf7}.bubble{max-width:90%;padding:12px 14px;border-radius:14px;margin:9px 0;white-space:pre-wrap;font-size:.9rem}.bubble.user{background:#e9e0d4;margin-left:auto}.bubble.ai{background:white;border:1px solid var(--line)}.composer{display:flex;gap:9px;margin-top:12px}.composer textarea{flex:1;min-height:56px;max-height:140px;resize:vertical;border:1px solid var(--line);border-radius:13px;padding:12px}.composer button{align-self:stretch}.file-list{font-size:.84rem;color:var(--muted);padding-left:18px}.tiny{font-size:.77rem;color:var(--muted)}.hidden{display:none!important}
+@media(max-width:900px){.hero-grid,.intro-grid,.collab-grid{grid-template-columns:1fr}.hero-visual{height:400px}.feature-grid{grid-template-columns:repeat(2,1fr)}.workspace-shell{grid-template-columns:1fr}.workspace-side{order:2}.nav{display:none;position:absolute;top:77px;left:0;right:0;background:var(--paper);padding:20px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav.open{display:flex}.menu-btn{display:block}.section{padding:78px 0}}
+@media(max-width:600px){.wrap{width:min(100% - 30px,1160px)}.topbar{height:68px}.brand{font-size:.95rem}.hero{padding:50px 0 38px}.hero h1{font-size:3.15rem}.hero-visual{height:330px}.feature-grid,.process,.hub-grid{grid-template-columns:1fr}.feature-card{min-height:unset}.feature-img{height:205px}.section{padding:66px 0}.cta-band,.footer-row{display:block;padding:30px}.cta-band .btn{margin-top:10px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.collab-image{height:300px}.composer{flex-direction:column}.composer button{min-height:48px}}
 </style>
 </head>
-
 <body>
-
-<nav>
- <div class="container nav-inner">
-  <a class="logo" href="#home">DAEMIO<span>WALL</span></a>
-  <div class="nav-links" id="navLinks">
-   <a href="#home">Home</a>
-   <a href="#features">Features</a>
-   <a href="#workspace">Workspace</a>
-   <a href="#collaboration">Collaboration</a>
-   <a href="#about">About</a>
+<header class="topbar">
+  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+    <a class="brand" href="#home" aria-label="DAEMIOWALL home"><span class="brand-mark">D</span>DAEMIOWALL</a>
+    <nav class="nav" id="nav">
+      <a href="#services">What we create</a><a href="#collaboration">Collaboration</a><a href="#idea-hub">Idea Hub</a><a href="#meet-daemio">Meet DAEMIO</a><a class="nav-cta" href="#meet-daemio">Start a conversation ↗</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
   </div>
-  <button class="nav-btn" onclick="openWorkspace()">Explore DAEMIO</button>
-  <button class="menu" onclick="toggleMenu()">☰</button>
- </div>
-</nav>
+</header>
 
 <main>
 <section class="hero" id="home">
- <div class="container">
-  <div class="hero-grid">
-   <div>
-    <div class="eyebrow">The future of human + AI collaboration</div>
-    <h1>Ideas become <span>real solutions.</span></h1>
-    <p>
-     DAEMIOWALL brings humans and intelligent AI capabilities
-     together to transform ideas into data solutions, websites,
-     applications, prototypes and real-world projects.
-    </p>
-    <div class="hero-actions">
-     <button class="primary" onclick="openWorkspace()">Explore DAEMIO</button>
-     <a href="#features" class="secondary">Discover Features</a>
-    </div>
-    <div class="stats">
-     <div class="stat"><strong>01</strong><span>Human collaboration</span></div>
-     <div class="stat"><strong>06</strong><span>Core capabilities</span></div>
-     <div class="stat"><strong>AI</strong><span>Intelligent assistance</span></div>
-     <div class="stat"><strong>∞</strong><span>Innovation possibilities</span></div>
-    </div>
-   </div>
+ <div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow">Human + AI collaboration</div>
+   <h1>People imagine.<br><span>AI expands.</span><br>We build.</h1>
+   <p class="hero-copy">DAEMIOWALL brings people and intelligent technology together to create custom AI agents, websites and applications—and turn promising ideas into practical outcomes.</p>
+   <div class="hero-actions"><a class="btn" href="#services">Explore what we create <span>↗</span></a><a class="btn light" href="#collaboration">Work with DAEMIO</a></div>
+   <div class="proofline"><b>Human insight</b> ✦ AI capability ✦ Shared direction</div>
+  </div>
+  <div class="hero-visual">
+   <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1400&q=88" alt="Human and artificial intelligence collaboration in a modern technology environment" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1400&q=85'">
+   <div class="visual-note"><strong>Human + AI. One shared direction.</strong><span>Technology should extend human capability—not replace human judgement.</span></div>
+  </div>
+ </div>
+</section>
+<div class="ticker"><div class="wrap"><i>✦</i><span>Custom AI agents</span><i>✦</i><span>Website creation</span><i>✦</i><span>Apps & applications</span><i>✦</i><span>Idea to prototype</span><i>✦</i><span>Human collaboration</span></div></div>
 
-   <div class="hero-image">
-    <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1200&q=85" alt="Futuristic human and technology collaboration">
-    <div class="image-caption">
-     <small>HUMAN + AI COLLABORATION</small>
-     <h3>Technology works with people.</h3>
-    </div>
-   </div>
+<section class="section" id="services">
+ <div class="wrap">
+  <div class="intro-grid">
+   <div><div class="eyebrow">What we do</div><h2>Make technology work around real needs.</h2></div>
+   <div><p>From a focused AI agent to a complete digital product, we help shape the right solution for the people who will use it. Every project starts with understanding the goal, then bringing human expertise and AI capability together.</p></div>
+  </div>
+  <div class="feature-grid" style="margin-top:42px">
+   <article class="feature-card">
+    <div class="feature-img"><img loading="lazy" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=85" alt="Abstract artificial intelligence neural network visualization"></div>
+    <div class="feature-body"><span class="feature-no">01 / INTELLIGENCE</span><h3>Customized AI Agents</h3><p>Purpose-built AI agents tailored to individual or business requirements, workflows, tasks and specialist use cases.</p><a class="feature-link" href="#meet-daemio" data-prompt="I want a customized AI agent. Help me define its purpose, users, tasks, tools, permissions and requirements.">Explore custom agents ↗</a></div>
+   </article>
+   <article class="feature-card">
+    <div class="feature-img"><img loading="lazy" src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=85" alt="Modern website displayed on a laptop screen"></div>
+    <div class="feature-body"><span class="feature-no">02 / WEB</span><h3>Website Creation</h3><p>Create professional, responsive business websites, landing pages, portfolios, portals and web experiences.</p><a class="feature-link" href="#meet-daemio" data-prompt="I want to create a website. Help me plan the pages, content, design, images and functionality, then create the website files in the DAEMIO workspace.">Create a website ↗</a></div>
+   </article>
+   <article class="feature-card">
+    <div class="feature-img"><img loading="lazy" src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9?auto=format&fit=crop&w=900&q=85" alt="Mobile application interface on a smartphone"></div>
+    <div class="feature-body"><span class="feature-no">03 / APPLICATIONS</span><h3>Apps & Other Applications</h3><p>Shape mobile, desktop and cross-platform applications around user needs, from early concepts to usable prototypes.</p><a class="feature-link" href="#meet-daemio" data-prompt="I want to create an app or another software application. Help me define the platform, users, core features and first build plan.">Explore applications ↗</a></div>
+   </article>
+   <article class="feature-card">
+    <div class="feature-img"><img loading="lazy" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=85" alt="Notebook with ideas and planning notes"></div>
+    <div class="feature-body"><span class="feature-no">04 / IDEATION</span><h3>Idea Hub</h3><p>Bring an idea or real-world problem. Organize the thinking, explore possibilities and shape a practical solution direction.</p><a class="feature-link" href="#idea-hub">Open Idea Hub ↗</a></div>
+   </article>
+   <article class="feature-card">
+    <div class="feature-img"><img loading="lazy" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85" alt="People collaborating around a table"></div>
+    <div class="feature-body"><span class="feature-no">05 / PEOPLE + AI</span><h3>Work with DAEMIO</h3><p>Have expertise, a project or a collaboration proposal? Connect with DAEMIOWALL and explore working together.</p><a class="feature-link" href="#collaboration" data-open="collab">Contact us for collaboration ↗</a></div>
+   </article>
+   <article class="feature-card">
+    <div class="feature-img"><img loading="lazy" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85" alt="Data analytics dashboard on a screen"></div>
+    <div class="feature-body"><span class="feature-no">06 / DATA INTELLIGENCE</span><h3>DAEMIO AI — Customized Data Agent</h3><p>Describe the data sources, information and tasks you need. Shape a data agent around your requirements.</p><a class="feature-link" href="#data-agent" data-open="data">Describe your data agent ↗</a></div>
+   </article>
   </div>
  </div>
 </section>
 
-<section class="section" id="features">
- <div class="container">
-  <div class="section-head">
-   <div class="eyebrow">Our capabilities</div>
-   <h2>Six powerful ways to work with DAEMIO.</h2>
-   <p>From customized data to application development and innovation, explore the six main capabilities of our platform.</p>
-  </div>
-
-  <div class="feature-grid">
-
-   <article class="feature">
-    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="Data analytics dashboards">
-    <div class="feature-body">
-     <span class="feature-number">01 / DATA INTELLIGENCE</span>
-     <h3>Customize Data</h3>
-     <p>Transform raw information into organized, meaningful and actionable data.</p>
-     <ul>
-      <li>Data processing and transformation</li>
-      <li>Data analysis and visualization</li>
-      <li>Custom data structures</li>
-      <li>Reports and insights</li>
-     </ul>
-     <a href="#workspace" class="text-link">Explore capability →</a>
-    </div>
-   </article>
-
-   <article class="feature">
-    <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=900&q=80" alt="Modern web application interface">
-    <div class="feature-body">
-     <span class="feature-number">02 / WEB APPLICATIONS</span>
-     <h3>Web Applications</h3>
-     <p>Build interactive web applications that solve practical business and user problems.</p>
-     <ul>
-      <li>Interactive dashboards</li>
-      <li>User authentication interfaces</li>
-      <li>Database-connected applications</li>
-      <li>API integrations</li>
-     </ul>
-     <a href="#workspace" class="text-link">Explore capability →</a>
-    </div>
-   </article>
-
-   <article class="feature">
-    <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=80" alt="Software development on a computer">
-    <div class="feature-body">
-     <span class="feature-number">03 / DEVELOPMENT</span>
-     <h3>Web Development</h3>
-     <p>Develop modern websites and digital experiences with intelligent development assistance.</p>
-     <ul>
-      <li>Frontend development</li>
-      <li>Backend development</li>
-      <li>Debugging and testing</li>
-      <li>Deployment preparation</li>
-     </ul>
-     <a href="#workspace" class="text-link">Explore capability →</a>
-    </div>
-   </article>
-
-   <article class="feature">
-    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9?auto=format&fit=crop&w=900&q=80" alt="Mobile application development">
-    <div class="feature-body">
-     <span class="feature-number">04 / APPLICATIONS</span>
-     <h3>Apps & Applications</h3>
-     <p>Convert concepts into useful software products for mobile, desktop and other platforms.</p>
-     <ul>
-      <li>Mobile app development</li>
-      <li>Cross-platform applications</li>
-      <li>Application prototypes</li>
-      <li>Testing and improvements</li>
-     </ul>
-     <a href="#workspace" class="text-link">Explore capability →</a>
-    </div>
-   </article>
-
-   <article class="feature">
-    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80" alt="Global innovation and technology">
-    <div class="feature-body">
-     <span class="feature-number">05 / INNOVATION</span>
-     <h3>Idea Hub</h3>
-     <p>A space to explore ideas, identify problems and develop technology-based solutions.</p>
-     <ul>
-      <li>Idea discovery</li>
-      <li>Problem-to-solution mapping</li>
-      <li>Innovation research</li>
-      <li>Prototype planning</li>
-     </ul>
-     <a href="#workspace" class="text-link">Explore capability →</a>
-    </div>
-   </article>
-
-   <article class="feature">
-    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80" alt="People collaborating with technology">
-    <div class="feature-body">
-     <span class="feature-number">06 / HUMAN + AI</span>
-     <h3>Work with DAEMIO</h3>
-     <p>Collaborate with AI to plan, create, improve and execute tasks while humans remain in control.</p>
-     <ul>
-      <li>AI-assisted project workflows</li>
-      <li>Human review and approval</li>
-      <li>Task and agent coordination</li>
-      <li>Project collaboration</li>
-     </ul>
-     <a href="#collaboration" class="text-link">Explore capability →</a>
-    </div>
-   </article>
-
+<section class="section dark-section" id="collaboration">
+ <div class="wrap collab-grid">
+  <div class="collab-image"><img loading="lazy" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=88" alt="Team members working together on a technology project"></div>
+  <div><div class="eyebrow">Work with DAEMIO</div><h2 style="font-size:clamp(2.2rem,4vw,3.5rem);line-height:1.08;margin:12px 0">Better outcomes happen when people take part.</h2><p style="color:#c0c5be">We welcome meaningful collaboration with people, teams, specialists and organizations who want to explore and build useful technology.</p>
+   <ul class="checklist"><li>Share expertise and contribute to projects</li><li>Explore ideas and real-world challenges together</li><li>Collaborate on AI agents, websites and applications</li><li>Keep people involved in review and important decisions</li></ul>
+   <button class="btn" data-open="collab">Contact Us for Collaboration ↗</button>
   </div>
  </div>
 </section>
 
-<section class="section dark-section" id="workspace">
- <div class="container">
-  <div class="section-head">
-   <div class="eyebrow">Interactive demonstration</div>
-   <h2>Explore the DAEMIO workspace.</h2>
-   <p>A frontend demonstration of how people can interact with the six capabilities.</p>
+<section class="section" id="idea-hub">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">Idea Hub</div><h2>Start with a question.<br>Move toward a solution.</h2><p>Ideas become more useful when the problem, people, constraints and possible approaches are clear. Use DAEMIO to structure the first thinking and decide what to explore next.</p></div>
+  <div class="hub-grid">
+   <div class="hub-card"><div class="hub-icon">✧</div><div><h3>Capture an idea</h3><p>Describe an idea, who it could help and why it matters. DAEMIO can help organize the concept.</p></div></div>
+   <div class="hub-card"><div class="hub-icon">⌕</div><div><h3>Understand a problem</h3><p>Break down a real-world challenge, identify assumptions and explore the needs behind it.</p></div></div>
+   <div class="hub-card"><div class="hub-icon">◇</div><div><h3>Explore solution paths</h3><p>Compare possible approaches, requirements, risks and practical next steps.</p></div></div>
+   <div class="hub-card"><div class="hub-icon">↗</div><div><h3>Shape a prototype</h3><p>Turn a promising direction into a scoped prototype plan that people can review.</p></div></div>
   </div>
-
-  <div class="workspace">
-   <aside class="workspace-side">
-    <div class="workspace-brand">DAEMIO <span style="color:#a77b4b">AI</span></div>
-    <div class="workspace-nav">
-     <button class="active" onclick="showPanel('data',this)">Customize Data</button>
-     <button onclick="showPanel('webapp',this)">Web Applications</button>
-     <button onclick="showPanel('webdev',this)">Web Development</button>
-     <button onclick="showPanel('apps',this)">Apps</button>
-     <button onclick="showPanel('idea',this)">Idea Hub</button>
-     <button onclick="showPanel('work',this)">Work with DAEMIO</button>
-    </div>
-   </aside>
-
-   <div class="workspace-main">
-    <h3 id="panelTitle">Customize Data</h3>
-    <p id="panelDescription">Describe the data task you want to organize or analyze.</p>
-
-    <div class="panel">
-     <label for="taskInput">YOUR PROJECT OR TASK</label>
-     <textarea id="taskInput" placeholder="Example: I want to create a student performance analysis dashboard..."></textarea>
-     <button class="primary" onclick="runDemo()">Generate project brief</button>
-     <div class="output" id="result">Your project brief will appear here.</div>
-    </div>
-
-    <div class="chips">
-     <span class="chip">Human review</span>
-     <span class="chip">AI assistance</span>
-     <span class="chip">Project workflow</span>
-     <span class="chip">Innovation</span>
-    </div>
-   </div>
-  </div>
+  <div style="margin-top:24px"><button class="btn" data-prompt="Open the Idea Hub workflow. Help me capture an idea, define the problem, identify who it helps, explore possible solutions and create a practical next-step plan.">Start with an idea ↗</button></div>
  </div>
 </section>
 
-<section class="section" id="collaboration">
- <div class="container">
-  <div class="collab">
-   <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=85" alt="Human working with advanced technology">
-   <div>
-    <div class="eyebrow">Human + AI collaboration</div>
-    <h2 style="font-size:37px;line-height:1.2">AI capabilities.<br>Human intelligence.<br>One collaboration.</h2>
-    <p>DAEMIO is designed to support people rather than replace human decision-making. Humans define goals, provide direction, evaluate results and approve important actions.</p>
-    <ul>
-     <li>Humans identify problems and opportunities.</li>
-     <li>DAEMIO assists with research and planning.</li>
-     <li>AI helps create applications and prototypes.</li>
-     <li>People review, improve and approve results.</li>
-     <li>Projects move from ideas towards implementation.</li>
-    </ul>
-    <button class="primary" onclick="openWorkspace()">Start exploring</button>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="section" id="about">
- <div class="container">
-  <div class="section-head">
-   <div class="eyebrow">How it works</div>
-   <h2>From an idea to implementation.</h2>
-   <p>A collaborative process connecting people, AI capabilities and technology development.</p>
-  </div>
+<section class="section" style="padding-top:10px">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">How we work</div><h2>Human direction. AI assistance. Shared progress.</h2><p>AI can help accelerate suitable work. People provide context, expertise, review and accountability at every important stage.</p></div>
   <div class="process">
-   <div class="process-item"><b>01</b><h3>Discover</h3><p>Identify a problem, opportunity or project idea.</p></div>
-   <div class="process-item"><b>02</b><h3>Collaborate</h3><p>Work with DAEMIO to research and plan a solution.</p></div>
-   <div class="process-item"><b>03</b><h3>Create</h3><p>Develop data solutions, websites, apps and prototypes.</p></div>
-   <div class="process-item"><b>04</b><h3>Implement</h3><p>Test, review and approve the project for deployment.</p></div>
+   <article><b>01</b><h3>Understand</h3><p>Clarify the goal, the people involved, the problem and the desired outcome.</p></article>
+   <article><b>02</b><h3>Create together</h3><p>Bring human expertise and suitable AI capabilities into a clear plan and build process.</p></article>
+   <article><b>03</b><h3>Review & improve</h3><p>Check the result, refine what is needed and agree on the next step.</p></article>
   </div>
  </div>
 </section>
 
-<section class="section">
- <div class="container">
-  <div class="cta">
-   <div class="eyebrow">Build something meaningful</div>
-   <h2>Let's turn possibilities into solutions.</h2>
-   <p>Explore a new way of working with human intelligence and AI capabilities.</p>
-   <button class="primary" onclick="openWorkspace()">Explore DAEMIO Workspace →</button>
+<section class="section" id="data-agent">
+ <div class="wrap">
+  <div class="cta-band">
+   <div><div class="eyebrow">DAEMIO AI / Data intelligence</div><h2>Need a data agent<br>built around your work?</h2><p>Tell us what information you work with, what you need the agent to do and what a useful result looks like. Start by describing your requirements.</p></div>
+   <button class="btn" data-open="data">Request a Customized Data Agent ↗</button>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="meet-daemio">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">Meet DAEMIO</div><h2>Bring a task. Work with intelligence.</h2><p>DAEMIO is the AI workspace agent behind the experience. Describe what you want to plan, research or create. The interface connects to your DAEMIO backend.</p>
+  <span class="status-pill"><span class="dot" id="apiDot"></span><span id="apiStatus">Checking DAEMIO connection…</span></span></div>
+  <div class="workspace-shell">
+   <aside class="workspace-side">
+    <h3>DAEMIO CORE</h3><p>One workspace for ideas, projects and creation.</p>
+    <label for="apiBase">Backend API URL</label><input id="apiBase" value="" placeholder="https://your-daemio-api.example.com">
+    <p class="tiny">For local testing, use http://127.0.0.1:8000. Set your deployed backend URL when hosting this page separately.</p>
+    <label for="authToken">Backend access token (only if configured)</label><input id="authToken" type="password" autocomplete="off" placeholder="Optional — not saved">
+    <label for="personality">DAEMIO personality</label><select id="personality"><option value="professional">Professional</option><option value="strategist">Strategist</option><option value="developer">Developer</option><option value="researcher">Researcher</option><option value="teacher">Teacher</option><option value="creative">Creative</option></select>
+    <div style="margin-top:20px"><button class="btn light small" id="checkApi">Check connection</button></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+    <h3 style="font-size:1rem">Workspace files</h3><p class="tiny">Files returned by the connected DAEMIO backend.</p><button class="btn light small" id="loadFiles">Refresh files</button><ul class="file-list" id="fileList"><li>Not loaded yet</li></ul>
+   </aside>
+   <section class="workspace-main">
+    <div class="workspace-toolbar"><div><div class="eyebrow">DAEMIO AI WORKSPACE</div><h3>What would you like to create?</h3></div><span class="status-pill">Human-led · AI-assisted</span></div>
+    <div class="mode-tabs" id="modeTabs"><button class="active" data-mode="chat">Chat</button><button data-mode="plan">Plan</button><button data-mode="research">Research</button><button data-mode="build">Build</button><button data-mode="solve">Solve</button></div>
+    <div class="chat-log" id="chatLog" aria-live="polite"><div class="bubble ai">Hello. I’m DAEMIO. Tell me what you want to create or work through. I can use the connected workspace tools when the backend is configured.</div></div>
+    <div class="composer"><textarea id="message" placeholder="Describe your task, idea, website or application…" aria-label="Message to DAEMIO"></textarea><button class="btn" id="sendBtn">Send ↗</button></div>
+    <p class="tiny" id="chatStatus">Connect to your DAEMIO backend to start.</p>
+   </section>
   </div>
  </div>
 </section>
 </main>
 
-<footer>
- <div class="container footer-inner">
-  <div>
-   <div class="logo">DAEMIO<span>WALL</span></div>
-   <p>HUMAN + AI COLLABORATION</p>
-  </div>
-  <div>
-   <a href="#home">Home</a>
-   <a href="#features">Features</a>
-   <a href="#workspace">Workspace</a>
-   <a href="#about">About</a>
-  </div>
-  <p>© 2027 DAEMIOWALL. All rights reserved.</p>
- </div>
-</footer>
+<footer class="footer"><div class="wrap"><div class="footer-row"><div><a class="brand" href="#home" style="color:white"><span class="brand-mark">D</span>DAEMIOWALL</a><p>Human + AI collaboration. Bringing people and intelligent technology together to create useful solutions.</p></div><div class="footer-links"><a href="#services">What we create</a><a href="#collaboration">Collaboration</a><a href="#idea-hub">Idea Hub</a><a href="#meet-daemio">Meet DAEMIO</a></div></div><div class="copyright">© 2027 DAEMIOWALL. Human + AI Collaboration. All rights reserved.</div></div></footer>
 
-<div class="modal" id="workspaceModal">
- <div class="modal-box">
-  <button class="close" onclick="closeWorkspace()">×</button>
-  <h3>Welcome to DAEMIO</h3>
-  <p>Choose a capability from the interactive workspace to explore a project workflow.</p>
-  <button class="primary" onclick="closeWorkspace();document.getElementById('workspace').scrollIntoView()">Open workspace</button>
+<div class="modal" id="collabModal" role="dialog" aria-modal="true" aria-labelledby="collabTitle">
+ <div class="modal-panel"><div class="modal-top"><div><div class="eyebrow">People + AI</div><h2 id="collabTitle">Work with DAEMIO</h2><p class="tiny">Share a collaboration enquiry with the DAEMIOWALL team.</p></div><button class="close" data-close aria-label="Close">×</button></div>
+ <form id="collabForm"><div class="form-grid">
+  <div class="field"><label for="cName">Full name</label><input id="cName" required></div><div class="field"><label for="cEmail">Email address</label><input id="cEmail" type="email" required></div>
+  <div class="field"><label for="cOrg">Company / organization</label><input id="cOrg"></div><div class="field"><label for="cType">Collaboration type</label><select id="cType"><option>Project collaboration</option><option>Technical expertise</option><option>Research and innovation</option><option>Business partnership</option><option>Other</option></select></div>
+  <div class="field full"><label for="cDetails">Tell us about your proposal</label><textarea id="cDetails" required></textarea></div>
+ </div><button class="btn" type="submit">Prepare collaboration request ↗</button><p class="form-note">This form sends the enquiry to the connected DAEMIO AI backend for processing. The current backend does not include an email or CRM submission endpoint.</p></form>
+ </div>
+</div>
+<div class="modal" id="dataModal" role="dialog" aria-modal="true" aria-labelledby="dataTitle">
+ <div class="modal-panel"><div class="modal-top"><div><div class="eyebrow">DAEMIO AI / Data intelligence</div><h2 id="dataTitle">Customized Data Agent</h2><p class="tiny">Describe the data agent you want to create.</p></div><button class="close" data-close aria-label="Close">×</button></div>
+ <form id="dataForm"><div class="form-grid">
+  <div class="field"><label for="dName">Full name</label><input id="dName" required></div><div class="field"><label for="dEmail">Email address</label><input id="dEmail" type="email" required></div>
+  <div class="field"><label for="dOrg">Company / organization</label><input id="dOrg"></div><div class="field"><label for="dType">Data agent type</label><select id="dType"><option>Business intelligence</option><option>Document and knowledge assistant</option><option>Data analysis and reporting</option><option>Research data assistant</option><option>Custom data workflow</option></select></div>
+  <div class="field full"><label for="dDetails">Data sources, tasks and expected results</label><textarea id="dDetails" required placeholder="Describe the information it should work with, what it should do, and what output you expect."></textarea></div>
+ </div><button class="btn" type="submit">Prepare data-agent request ↗</button><p class="form-note">This form sends the request to the connected DAEMIO AI backend for processing. It does not email the company; an email/CRM endpoint must be added to the backend for that.</p></form>
  </div>
 </div>
 
 <script>
-const panels = {
- data:{
-  title:"Customize Data",
-  description:"Describe the data task you want to organize or analyze.",
-  prompt:"DATA PROJECT BRIEF"
- },
- webapp:{
-  title:"Web Applications",
-  description:"Describe the interactive web application you want to build.",
-  prompt:"WEB APPLICATION PROJECT BRIEF"
- },
- webdev:{
-  title:"Web Development",
-  description:"Describe the website or development task you want to create.",
-  prompt:"WEB DEVELOPMENT PROJECT BRIEF"
- },
- apps:{
-  title:"Apps & Applications",
-  description:"Describe the mobile, desktop or cross-platform application.",
-  prompt:"APPLICATION PROJECT BRIEF"
- },
- idea:{
-  title:"Idea Hub",
-  description:"Describe a problem, innovation or idea you want to explore.",
-  prompt:"INNOVATION IDEA BRIEF"
- },
- work:{
-  title:"Work with DAEMIO",
-  description:"Describe a project where human and AI collaboration can help.",
-  prompt:"COLLABORATION PROJECT BRIEF"
- }
-};
+/* DAEMIO backend integration.
+   API routes and payload fields match the saved FastAPI backend:
+   GET /health, GET /status, POST /chat, GET /workspace/files.
+*/
+const $ = (s) => document.querySelector(s);
+const apiBaseInput = $("#apiBase");
+const authInput = $("#authToken");
+let currentMode = "chat";
+let conversationId = localStorage.getItem("daemio_conversation_id") || null;
 
-let currentPanel="data";
+function getApiBase(){
+  const typed = apiBaseInput.value.trim();
+  if(typed) return typed.replace(/\/+$/,"");
+  if(location.protocol === "http:" || location.protocol === "https:") return location.origin;
+  return "http://127.0.0.1:8000";
+}
+function headers(){
+  const h = {"Content-Type":"application/json"};
+  const token = authInput.value.trim();
+  if(token) h.Authorization = "Bearer " + token;
+  return h;
+}
+function setApiState(ok, message){
+  $("#apiDot").classList.toggle("online",!!ok);
+  $("#apiStatus").textContent = message;
+}
+async function checkConnection(){
+  setApiState(false,"Checking DAEMIO connection…");
+  try{
+    const r = await fetch(getApiBase()+"/health",{headers:headers()});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const data = await r.json();
+    setApiState(true,"DAEMIO backend connected");
+    $("#chatStatus").textContent = "Connected to "+getApiBase()+" · "+(data.service || "DAEMIO API");
+    return true;
+  }catch(err){
+    setApiState(false,"Backend not connected");
+    $("#chatStatus").textContent = "Connection failed: "+err.message+". Start the FastAPI server and check the API URL, CORS and access token.";
+    return false;
+  }
+}
+function addBubble(text,who){
+  const el=document.createElement("div");el.className="bubble "+who;el.textContent=text;
+  $("#chatLog").appendChild(el);$("#chatLog").scrollTop=$("#chatLog").scrollHeight;
+}
+async function sendToDaemio(message,mode=currentMode){
+  if(!message.trim()) return;
+  addBubble(message,"user");
+  $("#message").value="";
+  $("#sendBtn").disabled=true;$("#sendBtn").textContent="Working…";
+  $("#chatStatus").textContent="DAEMIO is processing your request…";
+  try{
+    const payload={message:message.trim(),conversation_id:conversationId,project_id:null,mode,personality:$("#personality").value};
+    const r=await fetch(getApiBase()+"/chat",{method:"POST",headers:headers(),body:JSON.stringify(payload)});
+    const data=await r.json().catch(()=>({}));
+    if(!r.ok) throw new Error(data.detail || data.message || "HTTP "+r.status);
+    if(data.conversation_id){conversationId=data.conversation_id;localStorage.setItem("daemio_conversation_id",conversationId);}
+    addBubble(data.response || data.reply || data.message || "The backend returned no response.","ai");
+    const actions=Array.isArray(data.actions)?data.actions:[];
+    if(actions.length){
+      const summary=actions.map(a=>a.tool+": "+(a.result?.filename || a.result?.status || "completed")).join("\n");
+      addBubble("Confirmed workspace actions:\n"+summary,"ai");
+    }
+    $("#chatStatus").textContent="Response received from DAEMIO.";
+    loadFiles();
+  }catch(err){
+    addBubble("Backend error: "+(typeof err.message==="string"?err.message:JSON.stringify(err)),"ai");
+    $("#chatStatus").textContent="Request failed. Check backend availability, API URL, CORS and token.";
+  }finally{
+    $("#sendBtn").disabled=false;$("#sendBtn").textContent="Send ↗";
+  }
+}
+async function loadFiles(){
+  try{
+    const r=await fetch(getApiBase()+"/workspace/files",{headers:headers()});
+    const data=await r.json();if(!r.ok)throw new Error(data.detail||"HTTP "+r.status);
+    const files=data.files||[];const list=$("#fileList");list.innerHTML="";
+    if(!files.length){list.innerHTML="<li>No files in workspace</li>";return;}
+    files.forEach(f=>{const li=document.createElement("li");li.textContent=f.name||f.path||"Workspace file";list.appendChild(li);});
+  }catch(err){$("#fileList").innerHTML="<li>Could not load files — check backend access.</li>";}
+}
+function openModal(which){$("#"+which+"Modal").classList.add("open");document.body.style.overflow="hidden";}
+function closeModals(){document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"));document.body.style.overflow="";}
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openModal(b.dataset.open)));
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",closeModals));
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModals();}));
+document.querySelectorAll("[data-prompt]").forEach(a=>a.addEventListener("click",()=>{const p=a.dataset.prompt;$("#message").value=p;$("#meet-daemio").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("#message").focus(),450);}));
+$("#menuBtn").addEventListener("click",()=>$("#nav").classList.toggle("open"));
+$("#nav").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>$("#nav").classList.remove("open")));
+$("#modeTabs").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{currentMode=b.dataset.mode;$("#modeTabs").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));}));
+$("#sendBtn").addEventListener("click",()=>sendToDaemio($("#message").value));
+$("#message").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendToDaemio($("#message").value);}});
+$("#checkApi").addEventListener("click",checkConnection);
+$("#loadFiles").addEventListener("click",loadFiles);
 
-function showPanel(name,button){
- currentPanel=name;
- document.querySelectorAll(".workspace-nav button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- document.getElementById("panelTitle").textContent=panels[name].title;
- document.getElementById("panelDescription").textContent=panels[name].description;
- document.getElementById("result").textContent="Your project brief will appear here.";
- document.getElementById("taskInput").placeholder="Describe your "+panels[name].title.toLowerCase()+" project...";
-}
-
-function runDemo(){
- const task=document.getElementById("taskInput").value.trim();
- const result=document.getElementById("result");
- if(!task){
-  result.textContent="Please describe your project or task first.";
-  return;
- }
- const name=panels[currentPanel].title;
- result.textContent=
- "PROJECT: "+name+
- "\n\nYOUR REQUEST:\n"+task+
- "\n\nSUGGESTED WORKFLOW:\n"+
- "1. Understand the requirements.\n"+
- "2. Identify the resources and technology needed.\n"+
- "3. Prepare a project plan and deliverables.\n"+
- "4. Create and test the proposed solution.\n"+
- "5. Review the results with a human.\n"+
- "6. Obtain approval before external deployment.\n\n"+
- "STATUS: Frontend demonstration. Connect the DAEMIO backend and AI API to generate real AI outputs.";
-}
-
-function openWorkspace(){
- document.getElementById("workspaceModal").classList.add("show");
-}
-function closeWorkspace(){
- document.getElementById("workspaceModal").classList.remove("show");
-}
-function toggleMenu(){
- document.getElementById("navLinks").classList.toggle("open");
-}
-document.querySelectorAll(".nav-links a").forEach(a=>{
- a.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("open"));
+$("#collabForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const prompt=`Prepare and assess this DAEMIOWALL collaboration enquiry. Do not claim it has been emailed or submitted to a human. Summarize the request and suggest the next step.\nName: ${$("#cName").value}\nEmail: ${$("#cEmail").value}\nOrganization: ${$("#cOrg").value}\nCollaboration type: ${$("#cType").value}\nProposal: ${$("#cDetails").value}`;
+ closeModals();$("#meet-daemio").scrollIntoView({behavior:"smooth"});sendToDaemio(prompt,"plan");
 });
-document.getElementById("workspaceModal").addEventListener("click",e=>{
- if(e.target.id==="workspaceModal")closeWorkspace();
+$("#dataForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const prompt=`Help scope this DAEMIO AI Customized Data Agent request. Identify requirements, likely architecture, data access needs, privacy considerations and clarifying questions. Do not claim the request has been emailed or that an agent has already been created.\nName: ${$("#dName").value}\nEmail: ${$("#dEmail").value}\nOrganization: ${$("#dOrg").value}\nAgent type: ${$("#dType").value}\nRequirements: ${$("#dDetails").value}`;
+ closeModals();$("#meet-daemio").scrollIntoView({behavior:"smooth"});sendToDaemio(prompt,"plan");
 });
+checkConnection();
 </script>
 </body>
 </html>
