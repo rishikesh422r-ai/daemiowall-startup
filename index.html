@@ -283,16 +283,16 @@ form.addEventListener("submit",async event=>{
  input.disabled=true;send.disabled=true;
  status.textContent="DAEMIO is responding...";
  try{
-  const response=await fetch(DAEMIO_API_BASE.replace(/\/+$/,"")+"/website-agent/chat",{
+  const response=await fetch(DAEMIO_API_BASE.replace(/\/+$/,"")+"/chat",{
    method:"POST",
    headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({message,conversation_id:conversationId})
+   body:JSON.stringify({message,session_id:conversationId||"website-guide",personality:"professional"})
   });
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.detail||`Server error ${response.status}`);
   const reply=data.reply||data.response;
   if(!reply)throw new Error("The AI returned an empty response.");
-  conversationId=data.conversation_id||conversationId;
+  conversationId=data.session_id||conversationId||"website-guide";
   addMessage(reply,"bot");
   status.textContent="Ready to assist";
  }catch(error){
