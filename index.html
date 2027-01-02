@@ -9,214 +9,1544 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--ink:#111312;--muted:#666b68;--line:#e8eae8;--soft:#f6f7f6;--accent:#b18b58;--max:1160px}
+:root{
+--ink:#111312;
+--muted:#666b68;
+--line:#e8eae8;
+--soft:#f6f7f6;
+--accent:#b18b58;
+--max:1160px
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:86px}
-body{font-family:"DM Sans",sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+html{
+scroll-behavior:smooth;
+scroll-padding-top:86px
+}
+
+body{
+font-family:"DM Sans",sans-serif;
+color:var(--ink);
+background:#fff;
+line-height:1.6;
+-webkit-font-smoothing:antialiased
+}
+
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
-header{height:76px;position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:26px}
-.brand{font:800 1.08rem "Manrope",sans-serif;letter-spacing:.12em;display:flex;align-items:center;gap:10px}
-.brand-symbol{height:29px;width:29px;border:1.5px solid #171917;border-radius:50%;display:grid;place-items:center;font-size:.75rem;letter-spacing:0}
-.links{display:flex;align-items:center;gap:27px;font-size:.84rem;color:#454a46}
+
+.wrap{
+width:min(var(--max),calc(100% - 48px));
+margin-inline:auto
+}
+
+header{
+height:76px;
+position:sticky;
+top:0;
+z-index:20;
+background:rgba(255,255,255,.94);
+backdrop-filter:blur(14px);
+border-bottom:1px solid var(--line)
+}
+
+.nav{
+height:100%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:26px
+}
+
+.brand{
+font:800 1.08rem "Manrope",sans-serif;
+letter-spacing:.12em;
+display:flex;
+align-items:center;
+gap:10px
+}
+
+.brand-symbol{
+height:29px;
+width:29px;
+border:1.5px solid #171917;
+border-radius:50%;
+display:grid;
+place-items:center;
+font-size:.75rem;
+letter-spacing:0
+}
+
+.links{
+display:flex;
+align-items:center;
+gap:27px;
+font-size:.84rem;
+color:#454a46
+}
+
 .links a:hover{color:var(--accent)}
-.nav-cta{padding:10px 16px;border:1px solid #171917;font-size:.82rem;font-weight:600;transition:.2s}
-.nav-cta:hover{background:#111312;color:white}
-.menu{display:none;background:#fff;border:1px solid var(--line);padding:8px 12px;font:600 .8rem "DM Sans";color:var(--ink)}
+
+.nav-cta{
+padding:10px 16px;
+border:1px solid #171917;
+font-size:.82rem;
+font-weight:600;
+transition:.2s
+}
+
+.nav-cta:hover{
+background:#111312;
+color:white
+}
+
+.menu{
+display:none;
+background:#fff;
+border:1px solid var(--line);
+padding:8px 12px;
+font:600 .8rem "DM Sans";
+color:var(--ink)
+}
+
+/* HERO */
+
 .hero{padding:92px 0 76px}
-.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:58px;align-items:center}
-.kicker{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#7b6241}
+
+.hero-grid{
+display:grid;
+grid-template-columns:1.04fr .96fr;
+gap:58px;
+align-items:center
+}
+
+.kicker{
+font-size:.7rem;
+letter-spacing:.18em;
+text-transform:uppercase;
+font-weight:700;
+color:#7b6241
+}
+
 h1,h2,h3{font-family:"Manrope",sans-serif}
-h1{font-size:clamp(2.8rem,5.4vw,5.15rem);line-height:1.04;letter-spacing:-.065em;font-weight:650;margin:20px 0}
+
+h1{
+font-size:clamp(2.8rem,5.4vw,5.15rem);
+line-height:1.04;
+letter-spacing:-.065em;
+font-weight:650;
+margin:20px 0
+}
+
 h1 span{color:#8e7048}
-.hero-copy{max-width:555px;color:#5f6561;font-size:1.02rem;line-height:1.85}
-.hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:30px}
-.button{display:inline-flex;align-items:center;gap:14px;background:#111312;color:#fff;padding:13px 18px;font-size:.84rem;font-weight:600;border:1px solid #111312;transition:.2s}
+
+.hero-copy{
+max-width:555px;
+color:#5f6561;
+font-size:1.02rem;
+line-height:1.85
+}
+
+.hero-actions{
+display:flex;
+align-items:center;
+gap:22px;
+flex-wrap:wrap;
+margin-top:30px
+}
+
+.button{
+display:inline-flex;
+align-items:center;
+gap:14px;
+background:#111312;
+color:#fff;
+padding:13px 18px;
+font-size:.84rem;
+font-weight:600;
+border:1px solid #111312;
+transition:.2s
+}
+
 .button:hover{background:#343936}
-.inline-link{font-size:.84rem;font-weight:600;border-bottom:1px solid #aeb3af;padding:8px 0}
-.hero-image{position:relative}
-.hero-image img{width:100%;height:440px;object-fit:cover;filter:grayscale(100%);border-radius:3px}
-.image-note{position:absolute;left:-22px;bottom:24px;background:#fff;padding:15px 18px;box-shadow:0 12px 35px #00000012;max-width:205px}
-.image-note strong{display:block;font:700 .9rem "Manrope"}
-.image-note span{font-size:.73rem;color:var(--muted)}
-.trustline{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:19px 0}
-.trustline-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:#5e645f;font-size:.76rem}
-.trustline b{color:#171917;font-weight:700}
+
+.inline-link{
+font-size:.84rem;
+font-weight:600;
+border-bottom:1px solid #aeb3af;
+padding:8px 0
+}
+
+/* HERO IMAGE - SEPARATE TEXT, NO OVERLAP */
+
+.hero-image{
+display:flex;
+flex-direction:column;
+width:100%;
+min-width:0
+}
+
+.hero-image img{
+width:100%;
+height:440px;
+object-fit:cover;
+filter:grayscale(100%);
+border-radius:3px
+}
+
+.image-note{
+position:relative;
+left:auto;
+bottom:auto;
+width:100%;
+max-width:none;
+margin-top:0;
+padding:20px 22px;
+background:#f6f7f6;
+border-left:2px solid var(--accent);
+box-shadow:none
+}
+
+.image-note strong{
+display:block;
+font:700 1rem "Manrope"
+}
+
+.image-note span{
+display:block;
+font-size:.82rem;
+color:var(--muted);
+margin-top:4px
+}
+
+/* TRUSTLINE */
+
+.trustline{
+border-top:1px solid var(--line);
+border-bottom:1px solid var(--line);
+padding:19px 0
+}
+
+.trustline-inner{
+display:flex;
+justify-content:space-between;
+gap:18px;
+flex-wrap:wrap;
+color:#5e645f;
+font-size:.76rem
+}
+
+.trustline b{
+color:#171917;
+font-weight:700
+}
+
 section{padding:88px 0}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:36px;margin-bottom:38px}
-.section-head h2{font-size:clamp(2rem,3.7vw,3.45rem);line-height:1.12;letter-spacing:-.055em;font-weight:650;margin-top:12px;max-width:650px}
-.section-head p{max-width:410px;color:var(--muted);font-size:.91rem;line-height:1.8}
+
+.section-head{
+display:flex;
+justify-content:space-between;
+align-items:end;
+gap:36px;
+margin-bottom:38px
+}
+
+.section-head h2{
+font-size:clamp(2rem,3.7vw,3.45rem);
+line-height:1.12;
+letter-spacing:-.055em;
+font-weight:650;
+margin-top:12px;
+max-width:650px
+}
+
+.section-head p{
+max-width:410px;
+color:var(--muted);
+font-size:.91rem;
+line-height:1.8
+}
+
+/* INTERACTIVE SERVICES */
+
 .services{background:var(--soft)}
-.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #dfe2df;border-left:1px solid #dfe2df}
-.service{min-height:235px;padding:27px 25px;border-right:1px solid #dfe2df;border-bottom:1px solid #dfe2df;background:#fff;transition:background .2s}
+
+.service-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:0;
+border-top:1px solid #dfe2df;
+border-left:1px solid #dfe2df;
+align-items:start
+}
+
+.service{
+min-width:0;
+min-height:205px;
+padding:27px 25px;
+border-right:1px solid #dfe2df;
+border-bottom:1px solid #dfe2df;
+background:#fff;
+transition:background .25s ease;
+overflow:hidden
+}
+
 .service:hover{background:#fdfcf9}
-.service-no{font-size:.72rem;color:#92744c;letter-spacing:.1em;font-weight:700}
-.service h3{font-size:1.17rem;line-height:1.3;letter-spacing:-.025em;margin:27px 0 10px}
-.service p{color:var(--muted);font-size:.86rem;line-height:1.75}
-.service-arrow{display:block;margin-top:18px;font-size:1rem;color:#8e7048}
-.collab-grid{display:grid;grid-template-columns:1fr 1fr;gap:58px;align-items:center}
-.collab-image img{height:410px;width:100%;object-fit:cover;filter:grayscale(100%);border-radius:2px}
-.collab-copy h2{font-size:clamp(2.15rem,4vw,3.7rem);line-height:1.1;letter-spacing:-.06em;margin:14px 0 18px}
-.collab-copy>p{color:var(--muted);font-size:.94rem;line-height:1.85}
-.points{margin-top:28px;border-top:1px solid var(--line)}
-.point{display:grid;grid-template-columns:32px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-.point span{font-size:.72rem;color:#98784e;font-weight:700}
-.point b{display:block;font:650 .93rem "Manrope"}
-.point small{color:var(--muted);font-size:.8rem}
-.process{background:#111312;color:white}
+
+.service.open{
+background:#fff;
+min-height:0
+}
+
+.service-no{
+font-size:.72rem;
+color:#92744c;
+letter-spacing:.1em;
+font-weight:700
+}
+
+/* Clickable service heading */
+
+.service-trigger{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+width:100%;
+margin-top:27px;
+padding:0;
+border:0;
+background:transparent;
+color:var(--ink);
+text-align:left;
+cursor:pointer;
+font-family:inherit
+}
+
+.service-trigger h3{
+font-size:1.17rem;
+line-height:1.3;
+letter-spacing:-.025em;
+margin:0;
+font-weight:700
+}
+
+.service-chevron{
+flex-shrink:0;
+width:29px;
+height:29px;
+border:1px solid var(--line);
+border-radius:50%;
+display:grid;
+place-items:center;
+font-size:1rem;
+color:#8e7048;
+transition:transform .3s ease,background .3s ease
+}
+
+.service.open .service-chevron{
+transform:rotate(45deg);
+background:#f6f2eb
+}
+
+.service-summary{
+color:var(--muted);
+font-size:.86rem;
+line-height:1.75;
+margin-top:10px
+}
+
+/* Expandable content */
+
+.service-details{
+display:grid;
+grid-template-rows:0fr;
+opacity:0;
+transition:grid-template-rows .35s ease,opacity .25s ease
+}
+
+.service.open .service-details{
+grid-template-rows:1fr;
+opacity:1
+}
+
+.service-details-inner{
+overflow:hidden;
+min-height:0
+}
+
+.service-details-content{
+border-top:1px solid var(--line);
+margin-top:19px;
+padding-top:17px
+}
+
+.service-details-content h4{
+font:700 .8rem "Manrope";
+margin-bottom:10px
+}
+
+.service-details-content ul{
+list-style:none;
+display:grid;
+gap:8px
+}
+
+.service-details-content li{
+position:relative;
+padding-left:17px;
+color:#555c57;
+font-size:.81rem;
+line-height:1.55
+}
+
+.service-details-content li::before{
+content:"";
+position:absolute;
+left:0;
+top:9px;
+width:5px;
+height:5px;
+background:var(--accent);
+border-radius:50%
+}
+
+.service-enquiry{
+display:inline-flex;
+align-items:center;
+gap:8px;
+margin-top:19px;
+padding-bottom:3px;
+border-bottom:1px solid #b18b58;
+font-size:.8rem;
+font-weight:700
+}
+
+.service-enquiry:hover{color:#92744c}
+
+.service-arrow{display:none}
+
+/* COLLABORATION */
+
+.collab-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:58px;
+align-items:center
+}
+
+.collab-image img{
+height:410px;
+width:100%;
+object-fit:cover;
+filter:grayscale(100%);
+border-radius:2px
+}
+
+.collab-copy h2{
+font-size:clamp(2.15rem,4vw,3.7rem);
+line-height:1.1;
+letter-spacing:-.06em;
+margin:14px 0 18px
+}
+
+.collab-copy>p{
+color:var(--muted);
+font-size:.94rem;
+line-height:1.85
+}
+
+.points{
+margin-top:28px;
+border-top:1px solid var(--line)
+}
+
+.point{
+display:grid;
+grid-template-columns:32px 1fr;
+gap:14px;
+padding:16px 0;
+border-bottom:1px solid var(--line)
+}
+
+.point span{
+font-size:.72rem;
+color:#98784e;
+font-weight:700
+}
+
+.point b{
+display:block;
+font:650 .93rem "Manrope"
+}
+
+.point small{
+color:var(--muted);
+font-size:.8rem
+}
+
+/* PROCESS */
+
+.process{
+background:#111312;
+color:white
+}
+
 .process .kicker{color:#c7a77a}
+
 .process .section-head p{color:#b7bcb8}
-.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
-.process-item{border-top:1px solid #626762;padding-top:20px}
-.process-item .num{font:500 2rem "Manrope";color:#bda078}
-.process-item h3{font-size:1.12rem;margin:14px 0 8px}
-.process-item p{font-size:.86rem;color:#b7bcb8;line-height:1.75}
-.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.work-card{position:relative;min-height:275px;overflow:hidden;background:#e8e9e7}
-.work-card img{width:100%;height:275px;object-fit:cover;filter:grayscale(100%);transition:transform .5s}
+
+.process-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:34px
+}
+
+.process-item{
+border-top:1px solid #626762;
+padding-top:20px
+}
+
+.process-item .num{
+font:500 2rem "Manrope";
+color:#bda078
+}
+
+.process-item h3{
+font-size:1.12rem;
+margin:14px 0 8px
+}
+
+.process-item p{
+font-size:.86rem;
+color:#b7bcb8;
+line-height:1.75
+}
+
+/* WORK */
+
+.work-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:22px
+}
+
+.work-card{
+position:relative;
+min-height:275px;
+overflow:hidden;
+background:#e8e9e7
+}
+
+.work-card img{
+width:100%;
+height:275px;
+object-fit:cover;
+filter:grayscale(100%);
+transition:transform .5s
+}
+
 .work-card:hover img{transform:scale(1.035)}
-.work-caption{position:absolute;left:0;right:0;bottom:0;padding:30px 20px 17px;color:white;background:linear-gradient(transparent,rgba(0,0,0,.72))}
-.work-caption b{font:650 1rem "Manrope";display:block}
-.work-caption span{font-size:.76rem;color:#e2e4e2}
+
+.work-caption{
+position:absolute;
+left:0;
+right:0;
+bottom:0;
+padding:30px 20px 17px;
+color:white;
+background:linear-gradient(transparent,rgba(0,0,0,.72))
+}
+
+.work-caption b{
+font:650 1rem "Manrope";
+display:block
+}
+
+.work-caption span{
+font-size:.76rem;
+color:#e2e4e2
+}
+
+/* PRICING */
+
 .pricing{background:var(--soft)}
-.pricing-row{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;border-top:1px solid #dfe2df;border-bottom:1px solid #dfe2df;padding:30px 0}
-.pricing-row h3{font-size:1.4rem;letter-spacing:-.035em;margin-bottom:8px}
-.pricing-row p{color:var(--muted);font-size:.9rem;max-width:560px}
-.price-action{justify-self:end;text-align:right}
-.price-action strong{display:block;font:700 1.15rem "Manrope"}
-.price-action span{font-size:.76rem;color:var(--muted)}
+
+.pricing-row{
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:50px;
+align-items:center;
+border-top:1px solid #dfe2df;
+border-bottom:1px solid #dfe2df;
+padding:30px 0
+}
+
+.pricing-row h3{
+font-size:1.4rem;
+letter-spacing:-.035em;
+margin-bottom:8px
+}
+
+.pricing-row p{
+color:var(--muted);
+font-size:.9rem;
+max-width:560px
+}
+
+.price-action{
+justify-self:end;
+text-align:right
+}
+
+.price-action strong{
+display:block;
+font:700 1.15rem "Manrope"
+}
+
+.price-action span{
+font-size:.76rem;
+color:var(--muted)
+}
+
+/* CONTACT */
+
 .contact{padding:86px 0}
-.contact-panel{display:flex;align-items:center;justify-content:space-between;gap:35px;padding:35px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.contact-panel h2{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.055em;line-height:1.12;margin-top:10px}
-.contact-panel p{color:var(--muted);font-size:.9rem;margin-top:12px}
-footer{border-top:1px solid var(--line);padding:27px 0}
-.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.footer-meta{color:#777e79;font-size:.74rem}
-.footer-links{display:flex;gap:20px;color:#565d58;font-size:.77rem}
+
+.contact-panel{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:35px;
+padding:35px 0;
+border-top:1px solid var(--line);
+border-bottom:1px solid var(--line)
+}
+
+.contact-panel h2{
+font-size:clamp(2rem,4vw,3.4rem);
+letter-spacing:-.055em;
+line-height:1.12;
+margin-top:10px
+}
+
+.contact-panel p{
+color:var(--muted);
+font-size:.9rem;
+margin-top:12px
+}
+
+/* FOOTER */
+
+footer{
+border-top:1px solid var(--line);
+padding:27px 0
+}
+
+.footer-inner{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+flex-wrap:wrap
+}
+
+.footer-meta{
+color:#777e79;
+font-size:.74rem
+}
+
+.footer-links{
+display:flex;
+gap:20px;
+color:#565d58;
+font-size:.77rem
+}
+
+/* TABLET */
+
 @media(max-width:850px){
- .hero-grid,.collab-grid{grid-template-columns:1fr;gap:36px}
- .hero{padding-top:65px}.hero-image img{height:350px}.image-note{left:12px}
- .section-head{display:block}.section-head p{margin-top:15px}
- .service-grid{grid-template-columns:repeat(2,1fr)}
- .collab-image img{height:330px}
+
+.hero-grid,.collab-grid{
+grid-template-columns:1fr;
+gap:36px
 }
+
+.hero{padding-top:65px}
+
+.hero-image img{height:350px}
+
+.section-head{display:block}
+
+.section-head p{margin-top:15px}
+
+.service-grid{
+grid-template-columns:repeat(2,minmax(0,1fr))
+}
+
+.collab-image img{height:330px}
+
+}
+
+/* MOBILE */
+
 @media(max-width:640px){
- .wrap{width:calc(100% - 36px)}
- header{height:68px}.links{display:none;position:absolute;top:68px;left:0;right:0;background:white;border-bottom:1px solid var(--line);padding:20px 22px;flex-direction:column;align-items:flex-start}
- .links.open{display:flex}.menu{display:block}.nav-cta{display:none}
- .hero{padding:52px 0 48px}.hero-grid{gap:28px}
- h1{font-size:clamp(2.65rem,11.5vw,4rem);line-height:1.06;margin:16px 0}
- .hero-copy{font-size:.93rem;line-height:1.75}
- .hero-image img{height:260px}
- .image-note{bottom:12px;padding:10px 12px;max-width:180px}
- .trustline-inner{display:grid;grid-template-columns:1fr 1fr;gap:10px}
- section{padding:65px 0}
- .section-head{margin-bottom:26px}
- .section-head h2{font-size:clamp(1.9rem,8vw,2.8rem)}
- .service-grid{grid-template-columns:1fr}
- .service{min-height:0;padding:22px 20px}
- .service h3{margin:16px 0 7px;font-size:1.08rem}
- .service-arrow{margin-top:10px}
- .collab-image img{height:245px}
- .process-grid{grid-template-columns:1fr;gap:24px}
- .process-item{padding-top:16px}
- .work-grid{grid-template-columns:1fr;gap:14px}
- .work-card,.work-card img{min-height:210px;height:210px}
- .pricing-row{grid-template-columns:1fr;gap:20px}
- .price-action{justify-self:start;text-align:left}
- .contact{padding:65px 0}
- .contact-panel{display:block;padding:26px 0}
- .contact-panel .button{margin-top:22px}
- .footer-inner{align-items:flex-start;flex-direction:column}
- .footer-links{flex-wrap:wrap}
+
+.wrap{width:calc(100% - 36px)}
+
+header{height:68px}
+
+.links{
+display:none;
+position:absolute;
+top:68px;
+left:0;
+right:0;
+background:white;
+border-bottom:1px solid var(--line);
+padding:20px 22px;
+flex-direction:column;
+align-items:flex-start
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+.links.open{display:flex}
+
+.menu{display:block}
+
+.nav-cta{display:none}
+
+.hero{padding:52px 0 48px}
+
+.hero-grid{gap:28px}
+
+h1{
+font-size:clamp(2.65rem,11.5vw,4rem);
+line-height:1.06;
+margin:16px 0
+}
+
+.hero-copy{
+font-size:.93rem;
+line-height:1.75
+}
+
+.hero-image img{
+height:260px
+}
+
+/* Text remains below image on mobile */
+
+.image-note{
+position:relative;
+left:auto;
+bottom:auto;
+width:100%;
+max-width:none;
+margin-top:0;
+padding:17px 16px
+}
+
+.image-note strong{font-size:.91rem}
+
+.image-note span{font-size:.76rem}
+
+.trustline-inner{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px
+}
+
+section{padding:65px 0}
+
+.section-head{margin-bottom:26px}
+
+.section-head h2{
+font-size:clamp(1.9rem,8vw,2.8rem)
+}
+
+.service-grid{grid-template-columns:1fr}
+
+.service{
+min-height:0;
+padding:22px 20px
+}
+
+.service-trigger{margin-top:16px}
+
+.service-trigger h3{font-size:1.08rem}
+
+.service-summary{font-size:.84rem}
+
+.service-details-content{margin-top:15px}
+
+.collab-image img{height:245px}
+
+.process-grid{
+grid-template-columns:1fr;
+gap:24px
+}
+
+.process-item{padding-top:16px}
+
+.work-grid{
+grid-template-columns:1fr;
+gap:14px
+}
+
+.work-card,.work-card img{
+min-height:210px;
+height:210px
+}
+
+.pricing-row{
+grid-template-columns:1fr;
+gap:20px
+}
+
+.price-action{
+justify-self:start;
+text-align:left
+}
+
+.contact{padding:65px 0}
+
+.contact-panel{
+display:block;
+padding:26px 0
+}
+
+.contact-panel .button{margin-top:22px}
+
+.footer-inner{
+align-items:flex-start;
+flex-direction:column
+}
+
+.footer-links{flex-wrap:wrap}
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+html{scroll-behavior:auto}
+
+*,*:before,*:after{
+transition:none!important
+}
+
+}
 </style>
 </head>
+
 <body>
+
 <header>
- <div class="wrap nav">
-  <a class="brand" href="#top"><span class="brand-symbol">D</span>DAEMIOWALL</a>
-  <nav class="links" id="site-nav" aria-label="Main navigation">
-   <a href="#services">Services</a><a href="#collaboration">Collaboration</a><a href="#work">Our work</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a>
-  </nav>
-  <a class="nav-cta" href="#contact">Discuss a project ↗</a>
-  <button class="menu" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
- </div>
+<div class="wrap nav">
+
+<a class="brand" href="#top">
+<span class="brand-symbol">D</span>DAEMIOWALL
+</a>
+
+<nav class="links" id="site-nav" aria-label="Main navigation">
+<a href="#services">Services</a>
+<a href="#collaboration">Collaboration</a>
+<a href="#work">Our work</a>
+<a href="#pricing">Pricing</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<a class="nav-cta" href="#contact">Discuss a project ↗</a>
+
+<button class="menu" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+Menu
+</button>
+
+</div>
 </header>
+
 <main id="top">
- <section class="hero">
-  <div class="wrap hero-grid">
-   <div>
-    <div class="kicker">Human + AI collaboration</div>
-    <h1>People imagine.<br>AI expands.<br><span>We build.</span></h1>
-    <p class="hero-copy">DAEMIOWALL partners human expertise with intelligent technology to create custom AI agents, websites, applications and prototypes — designed around real goals and real people.</p>
-    <div class="hero-actions"><a class="button" href="#contact">Start a conversation <span>↗</span></a><a class="inline-link" href="#services">Explore what we create</a></div>
-   </div>
-   <div class="hero-image">
-    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85" alt="People collaborating around a table in a modern workspace">
-    <div class="image-note"><strong>Human insight. AI capability.</strong><span>One team, working toward a meaningful outcome.</span></div>
-   </div>
-  </div>
- </section>
- <div class="trustline"><div class="wrap trustline-inner"><span><b>01</b> Custom AI agent development</span><span><b>02</b> Website creation</span><span><b>03</b> Application development</span><span><b>04</b> Prototype development</span></div></div>
 
- <section class="services" id="services">
-  <div class="wrap">
-   <div class="section-head"><div><div class="kicker">What we do</div><h2>Technology shaped around your ambition.</h2></div><p>We work with organisations and individuals to plan and build digital solutions. Our team combines human understanding with AI-assisted development to move from a clear brief to a considered result.</p></div>
-   <div class="service-grid">
-    <article class="service"><span class="service-no">01 / INTELLIGENCE</span><h3>Custom AI Agents</h3><p>Purpose-built AI agents designed around your workflows, business needs and specific use cases.</p><span class="service-arrow">↗</span></article>
-    <article class="service"><span class="service-no">02 / WEB</span><h3>Website Development</h3><p>Professional, responsive websites that communicate your brand and support your goals.</p><span class="service-arrow">↗</span></article>
-    <article class="service"><span class="service-no">03 / APPLICATIONS</span><h3>Mobile & Web Apps</h3><p>Useful application experiences planned and developed for the people who will use them.</p><span class="service-arrow">↗</span></article>
-    <article class="service"><span class="service-no">04 / PROTOTYPING</span><h3>Prototypes & MVPs</h3><p>Turn an early concept into a demonstrable prototype and validate the direction before scaling.</p><span class="service-arrow">↗</span></article>
-    <article class="service"><span class="service-no">05 / INTEGRATION</span><h3>AI Integration & Automation</h3><p>Connect AI capabilities with existing products and processes to reduce repetitive work.</p><span class="service-arrow">↗</span></article>
-    <article class="service"><span class="service-no">ALSO AVAILABLE</span><h3>Free Digital Resources</h3><p>Explore selected free tools and resources that help you learn, experiment and get started.</p><span class="service-arrow">↗</span></article>
-   </div>
-  </div>
- </section>
+<!-- HERO -->
 
- <section id="collaboration">
-  <div class="wrap collab-grid">
-   <div class="collab-image"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=85" alt="A team sharing ideas and collaborating on a project"></div>
-   <div class="collab-copy"><div class="kicker">How we work</div><h2>Not AI instead of people. AI working with people.</h2><p>We believe the strongest outcomes come from combining human judgement, creativity and accountability with the speed and capabilities of AI.</p>
-    <div class="points"><div class="point"><span>01</span><div><b>Understand the people and the problem</b><small>We begin with your goals, context and requirements.</small></div></div><div class="point"><span>02</span><div><b>Design and build together</b><small>Our team uses the right mix of expertise and AI assistance.</small></div></div><div class="point"><span>03</span><div><b>Review, refine and deliver</b><small>We validate the work with you and agree the next steps.</small></div></div></div>
-   </div>
-  </div>
- </section>
+<section class="hero">
+<div class="wrap hero-grid">
 
- <section class="process">
-  <div class="wrap"><div class="section-head"><div><div class="kicker">From idea to outcome</div><h2>A clear process. A shared direction.</h2></div><p>Every engagement is shaped around the project. We keep communication clear and involve you in important decisions throughout.</p></div>
-   <div class="process-grid"><article class="process-item"><div class="num">01</div><h3>Discover</h3><p>We understand the challenge, intended users, scope and desired outcome.</p></article><article class="process-item"><div class="num">02</div><h3>Design & develop</h3><p>We shape the solution and build it through a collaborative, iterative process.</p></article><article class="process-item"><div class="num">03</div><h3>Review & deliver</h3><p>We test, refine and prepare the agreed deliverables for handover or launch.</p></article></div>
-  </div>
- </section>
+<div>
 
- <section id="work">
-  <div class="wrap"><div class="section-head"><div><div class="kicker">What we can bring to life</div><h2>From intelligent systems to digital experiences.</h2></div><p>Different challenges call for different solutions. We help shape the right approach, whether the goal is an AI-powered workflow or a new digital product.</p></div>
-   <div class="work-grid">
-    <article class="work-card"><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=85" alt="Modern robotics and artificial intelligence concept"><div class="work-caption"><b>Intelligent AI experiences</b><span>Custom agents · AI integration</span></div></article>
-    <article class="work-card"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85" alt="Minimal modern workspace"><div class="work-caption"><b>Digital products and platforms</b><span>Websites · Applications · Prototypes</span></div></article>
-   </div>
-  </div>
- </section>
+<div class="kicker">Human + AI collaboration</div>
 
- <section class="pricing" id="pricing">
-  <div class="wrap"><div class="section-head"><div><div class="kicker">Pricing & engagement</div><h2>Clear scope. A quote built around your project.</h2></div><p>Projects differ in complexity, features and delivery requirements. We discuss your needs first, then provide a clear proposal before work begins.</p></div>
-   <div class="pricing-row"><div><h3>Custom project pricing</h3><p>For AI agents, websites, applications, prototypes and integrations. Scope, timeline and deliverables are agreed with you before development.</p></div><div class="price-action"><strong>Request a project quote</strong><span>No hidden commitments · Scope agreed in advance</span><div style="margin-top:15px"><a class="button" href="#contact">Discuss pricing ↗</a></div></div></div>
-   <div class="pricing-row"><div><h3>Free tools & resources</h3><p>Selected resources may be available to explore at no cost. Availability and usage details will be shown with each resource.</p></div><div class="price-action"><strong>Free resources</strong><span>Learn · Explore · Experiment</span></div></div>
-  </div>
- </section>
+<h1>
+People imagine.<br>
+AI expands.<br>
+<span>We build.</span>
+</h1>
 
- <section class="contact" id="contact"><div class="wrap contact-panel"><div><div class="kicker">Let's work together</div><h2>Have an idea worth building?</h2><p>Tell us what you want to achieve. We'll explore how people and AI can bring it to life.</p></div><a class="button" href="mailto:hello@daemiowalltech.com">Contact DAEMIOWALL ↗</a></div></section>
+<p class="hero-copy">
+DAEMIOWALL partners human expertise with intelligent technology to create custom AI agents, websites, applications and prototypes — designed around real goals and real people.
+</p>
+
+<div class="hero-actions">
+<a class="button" href="#contact">
+Start a conversation <span>↗</span>
+</a>
+<a class="inline-link" href="#services">
+Explore what we create
+</a>
+</div>
+
+</div>
+
+<div class="hero-image">
+
+<img
+src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85"
+alt="People collaborating around a table in a modern workspace"
+>
+
+<!-- Separate text area: no image overlap -->
+
+<div class="image-note">
+<strong>Human insight. AI capability.</strong>
+<span>One team, working toward a meaningful outcome.</span>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<div class="trustline">
+<div class="wrap trustline-inner">
+<span><b>01</b> Custom AI agent development</span>
+<span><b>02</b> Website creation</span>
+<span><b>03</b> Application development</span>
+<span><b>04</b> Prototype development</span>
+</div>
+</div>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+<div class="wrap">
+
+<div class="section-head">
+<div>
+<div class="kicker">What we do</div>
+<h2>Technology shaped around your ambition.</h2>
+</div>
+
+<p>
+We work with organisations and individuals to plan and build digital solutions. Our team combines human understanding with AI-assisted development to move from a clear brief to a considered result.
+</p>
+</div>
+
+<div class="service-grid" id="service-grid">
+
+<!-- SERVICE 01 -->
+
+<article class="service">
+
+<span class="service-no">01 / INTELLIGENCE</span>
+
+<button class="service-trigger"
+type="button"
+aria-expanded="false"
+aria-controls="service-detail-1">
+
+<h3>Custom AI Agents</h3>
+<span class="service-chevron" aria-hidden="true">+</span>
+
+</button>
+
+<p class="service-summary">
+Purpose-built AI agents designed around your workflows, business needs and specific use cases.
+</p>
+
+<div class="service-details" id="service-detail-1" aria-hidden="true">
+<div class="service-details-inner">
+<div class="service-details-content">
+
+<h4>What we provide</h4>
+
+<ul>
+<li>Custom AI agent development</li>
+<li>Voice-enabled AI assistants</li>
+<li>Multi-language communication</li>
+<li>Autonomous workflow execution</li>
+<li>AI-powered coding and file creation</li>
+<li>Multiple specialized AI agents</li>
+<li>Tool and API integrations</li>
+<li>Human approval for sensitive actions</li>
+</ul>
+
+<a class="service-enquiry" href="#contact">
+Discuss an AI agent project ↗
+</a>
+
+</div>
+</div>
+</div>
+
+</article>
+
+<!-- SERVICE 02 -->
+
+<article class="service">
+
+<span class="service-no">02 / WEB</span>
+
+<button class="service-trigger"
+type="button"
+aria-expanded="false"
+aria-controls="service-detail-2">
+
+<h3>Website Development</h3>
+<span class="service-chevron" aria-hidden="true">+</span>
+
+</button>
+
+<p class="service-summary">
+Professional, responsive websites that communicate your brand and support your goals.
+</p>
+
+<div class="service-details" id="service-detail-2" aria-hidden="true">
+<div class="service-details-inner">
+<div class="service-details-content">
+
+<h4>What we provide</h4>
+
+<ul>
+<li>Business and corporate websites</li>
+<li>Startup websites</li>
+<li>Portfolio websites</li>
+<li>E-commerce websites</li>
+<li>Responsive web design</li>
+<li>Frontend and backend development</li>
+<li>Database integration</li>
+<li>Domain and hosting integration</li>
+<li>Website deployment</li>
+</ul>
+
+<a class="service-enquiry" href="#contact">
+Discuss a website project ↗
+</a>
+
+</div>
+</div>
+</div>
+
+</article>
+
+<!-- SERVICE 03 -->
+
+<article class="service">
+
+<span class="service-no">03 / APPLICATIONS</span>
+
+<button class="service-trigger"
+type="button"
+aria-expanded="false"
+aria-controls="service-detail-3">
+
+<h3>Mobile & Web Apps</h3>
+<span class="service-chevron" aria-hidden="true">+</span>
+
+</button>
+
+<p class="service-summary">
+Useful application experiences planned and developed for the people who will use them.
+</p>
+
+<div class="service-details" id="service-detail-3" aria-hidden="true">
+<div class="service-details-inner">
+<div class="service-details-content">
+
+<h4>What we provide</h4>
+
+<ul>
+<li>Android applications</li>
+<li>Web applications</li>
+<li>Business management applications</li>
+<li>AI-powered applications</li>
+<li>User authentication systems</li>
+<li>Database systems</li>
+<li>Real-time dashboards</li>
+<li>Third-party API integrations</li>
+</ul>
+
+<a class="service-enquiry" href="#contact">
+Discuss an application project ↗
+</a>
+
+</div>
+</div>
+</div>
+
+</article>
+
+<!-- SERVICE 04 -->
+
+<article class="service">
+
+<span class="service-no">04 / PROTOTYPING</span>
+
+<button class="service-trigger"
+type="button"
+aria-expanded="false"
+aria-controls="service-detail-4">
+
+<h3>Prototypes & MVPs</h3>
+<span class="service-chevron" aria-hidden="true">+</span>
+
+</button>
+
+<p class="service-summary">
+Turn an early concept into a demonstrable prototype and validate the direction before scaling.
+</p>
+
+<div class="service-details" id="service-detail-4" aria-hidden="true">
+<div class="service-details-inner">
+<div class="service-details-content">
+
+<h4>What we provide</h4>
+
+<ul>
+<li>Idea validation</li>
+<li>UI and UX prototyping</li>
+<li>Functional demonstrations</li>
+<li>Early-stage product development</li>
+<li>Feature testing</li>
+<li>User feedback integration</li>
+<li>Product improvement</li>
+<li>MVP development</li>
+</ul>
+
+<a class="service-enquiry" href="#contact">
+Discuss a prototype project ↗
+</a>
+
+</div>
+</div>
+</div>
+
+</article>
+
+<!-- SERVICE 05 -->
+
+<article class="service">
+
+<span class="service-no">05 / INTEGRATION</span>
+
+<button class="service-trigger"
+type="button"
+aria-expanded="false"
+aria-controls="service-detail-5">
+
+<h3>AI Integration & Automation</h3>
+<span class="service-chevron" aria-hidden="true">+</span>
+
+</button>
+
+<p class="service-summary">
+Connect AI capabilities with existing products and processes to reduce repetitive work.
+</p>
+
+<div class="service-details" id="service-detail-5" aria-hidden="true">
+<div class="service-details-inner">
+<div class="service-details-content">
+
+<h4>What we provide</h4>
+
+<ul>
+<li>AI API integration</li>
+<li>Business workflow automation</li>
+<li>Document processing</li>
+<li>Automated reporting</li>
+<li>Customer support automation</li>
+<li>Database integration</li>
+<li>Email and calendar integrations</li>
+<li>Connecting existing applications</li>
+</ul>
+
+<a class="service-enquiry" href="#contact">
+Discuss an integration project ↗
+</a>
+
+</div>
+</div>
+</div>
+
+</article>
+
+<!-- SERVICE 06 -->
+
+<article class="service">
+
+<span class="service-no">ALSO AVAILABLE</span>
+
+<button class="service-trigger"
+type="button"
+aria-expanded="false"
+aria-controls="service-detail-6">
+
+<h3>Free Digital Resources</h3>
+<span class="service-chevron" aria-hidden="true">+</span>
+
+</button>
+
+<p class="service-summary">
+Explore selected free tools and resources that help you learn, experiment and get started.
+</p>
+
+<div class="service-details" id="service-detail-6" aria-hidden="true">
+<div class="service-details-inner">
+<div class="service-details-content">
+
+<h4>What we provide</h4>
+
+<ul>
+<li>Programming learning resources</li>
+<li>AI learning materials</li>
+<li>Developer tools</li>
+<li>Free project templates</li>
+<li>Technical documentation</li>
+<li>Beginner-friendly guides</li>
+<li>Educational resources</li>
+</ul>
+
+<a class="service-enquiry" href="#contact">
+Explore with DAEMIOWALL ↗
+</a>
+
+</div>
+</div>
+</div>
+
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- COLLABORATION -->
+
+<section id="collaboration">
+
+<div class="wrap collab-grid">
+
+<div class="collab-image">
+<img
+src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=85"
+alt="A team sharing ideas and collaborating on a project">
+</div>
+
+<div class="collab-copy">
+
+<div class="kicker">How we work</div>
+
+<h2>Not AI instead of people. AI working with people.</h2>
+
+<p>
+We believe the strongest outcomes come from combining human judgement, creativity and accountability with the speed and capabilities of AI.
+</p>
+
+<div class="points">
+
+<div class="point">
+<span>01</span>
+<div>
+<b>Understand the people and the problem</b>
+<small>We begin with your goals, context and requirements.</small>
+</div>
+</div>
+
+<div class="point">
+<span>02</span>
+<div>
+<b>Design and build together</b>
+<small>Our team uses the right mix of expertise and AI assistance.</small>
+</div>
+</div>
+
+<div class="point">
+<span>03</span>
+<div>
+<b>Review, refine and deliver</b>
+<small>We validate the work with you and agree the next steps.</small>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- PROCESS -->
+
+<section class="process">
+
+<div class="wrap">
+
+<div class="section-head">
+<div>
+<div class="kicker">From idea to outcome</div>
+<h2>A clear process. A shared direction.</h2>
+</div>
+
+<p>
+Every engagement is shaped around the project. We keep communication clear and involve you in important decisions throughout.
+</p>
+</div>
+
+<div class="process-grid">
+
+<article class="process-item">
+<div class="num">01</div>
+<h3>Discover</h3>
+<p>We understand the challenge, intended users, scope and desired outcome.</p>
+</article>
+
+<article class="process-item">
+<div class="num">02</div>
+<h3>Design & develop</h3>
+<p>We shape the solution and build it through a collaborative, iterative process.</p>
+</article>
+
+<article class="process-item">
+<div class="num">03</div>
+<h3>Review & deliver</h3>
+<p>We test, refine and prepare the agreed deliverables for handover or launch.</p>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- OUR WORK -->
+
+<section id="work">
+
+<div class="wrap">
+
+<div class="section-head">
+<div>
+<div class="kicker">What we can bring to life</div>
+<h2>From intelligent systems to digital experiences.</h2>
+</div>
+
+<p>
+Different challenges call for different solutions. We help shape the right approach, whether the goal is an AI-powered workflow or a new digital product.
+</p>
+</div>
+
+<div class="work-grid">
+
+<article class="work-card">
+<img
+src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=85"
+alt="Modern robotics and artificial intelligence concept">
+<div class="work-caption">
+<b>Intelligent AI experiences</b>
+<span>Custom agents · AI integration</span>
+</div>
+</article>
+
+<article class="work-card">
+<img
+src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85"
+alt="Minimal modern workspace">
+<div class="work-caption">
+<b>Digital products and platforms</b>
+<span>Websites · Applications · Prototypes</span>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- PRICING -->
+
+<section class="pricing" id="pricing">
+
+<div class="wrap">
+
+<div class="section-head">
+<div>
+<div class="kicker">Pricing & engagement</div>
+<h2>Clear scope. A quote built around your project.</h2>
+</div>
+
+<p>
+Projects differ in complexity, features and delivery requirements. We discuss your needs first, then provide a clear proposal before work begins.
+</p>
+</div>
+
+<div class="pricing-row">
+
+<div>
+<h3>Custom project pricing</h3>
+<p>
+For AI agents, websites, applications, prototypes and integrations. Scope, timeline and deliverables are agreed with you before development.
+</p>
+</div>
+
+<div class="price-action">
+<strong>Request a project quote</strong>
+<span>No hidden commitments · Scope agreed in advance</span>
+<div style="margin-top:15px">
+<a class="button" href="#contact">Discuss pricing ↗</a>
+</div>
+</div>
+
+</div>
+
+<div class="pricing-row">
+
+<div>
+<h3>Free tools & resources</h3>
+<p>
+Selected resources may be available to explore at no cost. Availability and usage details will be shown with each resource.
+</p>
+</div>
+
+<div class="price-action">
+<strong>Free resources</strong>
+<span>Learn · Explore · Experiment</span>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+<div class="wrap contact-panel">
+
+<div>
+<div class="kicker">Let's work together</div>
+<h2>Have an idea worth building?</h2>
+<p>
+Tell us what you want to achieve. We'll explore how people and AI can bring it to life.
+</p>
+</div>
+
+<a class="button" href="mailto:hello@daemiowalltech.com">
+Contact DAEMIOWALL ↗
+</a>
+
+</div>
+</section>
+
 </main>
-<footer><div class="wrap footer-inner"><a class="brand" href="#top"><span class="brand-symbol">D</span>DAEMIOWALL</a><div class="footer-meta">© <span id="year"></span> DAEMIOWALL. Human + AI collaboration.</div><nav class="footer-links"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav></div></footer>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="wrap footer-inner">
+
+<a class="brand" href="#top">
+<span class="brand-symbol">D</span>DAEMIOWALL
+</a>
+
+<div class="footer-meta">
+© <span id="year"></span> DAEMIOWALL. Human + AI collaboration.
+</div>
+
+<nav class="footer-links">
+<a href="#services">Services</a>
+<a href="#pricing">Pricing</a>
+<a href="#contact">Contact</a>
+</nav>
+
+</div>
+</footer>
+
 <script>
-document.getElementById("year").textContent=new Date().getFullYear();
-const toggle=document.getElementById("menu-toggle"),nav=document.getElementById("site-nav");
-toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));});
-nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");}));
+
+/* CURRENT YEAR */
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+
+/* MOBILE NAVIGATION */
+
+const toggle = document.getElementById("menu-toggle");
+const nav = document.getElementById("site-nav");
+
+toggle.addEventListener("click", () => {
+
+const open = nav.classList.toggle("open");
+
+toggle.setAttribute("aria-expanded", String(open));
+
+});
+
+nav.querySelectorAll("a").forEach(link => {
+
+link.addEventListener("click", () => {
+
+nav.classList.remove("open");
+
+toggle.setAttribute("aria-expanded", "false");
+
+});
+
+});
+
+
+/* INTERACTIVE SERVICE ACCORDION */
+
+const services = document.querySelectorAll(".service");
+
+services.forEach(service => {
+
+const trigger = service.querySelector(".service-trigger");
+const details = service.querySelector(".service-details");
+
+trigger.addEventListener("click", () => {
+
+const isCurrentlyOpen = service.classList.contains("open");
+
+/* Close every service */
+
+services.forEach(item => {
+
+item.classList.remove("open");
+
+const itemButton = item.querySelector(".service-trigger");
+const itemDetails = item.querySelector(".service-details");
+
+itemButton.setAttribute("aria-expanded", "false");
+itemDetails.setAttribute("aria-hidden", "true");
+
+});
+
+/* Open the selected service */
+
+if (!isCurrentlyOpen) {
+
+service.classList.add("open");
+
+trigger.setAttribute("aria-expanded", "true");
+
+details.setAttribute("aria-hidden", "false");
+
+}
+
+});
+
+});
+
 </script>
+
 </body>
 </html>
