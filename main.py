@@ -65,7 +65,7 @@ DB_PATH = Path(
 )
 DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
-API_KEY = os.getenv("AICREDITS_API_KEY", "").strip()
+API_KEY = "sk-live-b2e5f5231c6f14fbec0f54d18883a2f91217bb62a2a4823b960aafb8f52c88cf"
 API_BASE_URL = os.getenv(
     "DAEMIO_BASE_URL", "https://api.aicredits.in/v1"
 ).rstrip("/")
