@@ -109,7 +109,7 @@ ALLOWED_ORIGINS = [
         "ALLOWED_ORIGINS",
         "http://localhost:3000,http://127.0.0.1:3000,"
         "http://localhost:5173,http://127.0.0.1:5173,"
-        "https://daemiowalltech.com,https://www.daemiowalltech.com",
+        "https://daemiowalltech.com,https://www.daemiowalltech.com,https://thunderous-torte-21f4b9.netlify.app",
     ).split(",")
     if value.strip()
 ]
@@ -946,6 +946,8 @@ async def website_agent_health() -> dict[str, Any]:
     }
 
 
+@app.post("/website-agent/chat/")
+@app.post("/api/website-agent/chat", include_in_schema=False)
 @app.post("/website-agent/chat")
 async def website_agent_chat(req: WebsiteAgentChatRequest, request: Request) -> dict[str, Any]:
     if not TEXT_CHAT_ENABLED:
@@ -1095,7 +1097,8 @@ if __name__ == "__main__":
     import uvicorn
     uvicorn.run(
         "main:app",
-        host=os.getenv("HOST", "127.0.0.1"),
+        host=os.getenv("HOST", "0.0.0.0"),
         port=int(os.getenv("PORT", "8000")),
         reload=os.getenv("DAEMIO_RELOAD", "false").lower() == "true",
     )
+    
