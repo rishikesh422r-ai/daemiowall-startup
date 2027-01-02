@@ -1,8 +1,13 @@
+# ==========================================
+# DAEMIOWALL — COMPANY CONFIGURATION
+# ==========================================
+
 COMPANY_NAME = "DAEMIOWALL"
 AI_AGENT_NAME = "DAEMIO"
 
-COMPANY_EMAIL = hellodaemiowalltechcom@gmail.com
-COMPANY_PHONE = 9629650393
+COMPANY_EMAIL = "hellodaemiowalltechcom@gmail.com"
+COMPANY_PHONE = "9629650393"
+
 COMPANY_WEBSITE = "https://daemiowalltech.com"
 
 COMPANY_TAGLINE = "HUMAN + AI COLLABORATION"
