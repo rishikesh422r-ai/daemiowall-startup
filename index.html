@@ -247,7 +247,9 @@ services.forEach(service=>{
 });
 
 /* Meet DAEMIO website guide */
-const DAEMIO_API_BASE="https://YOUR-DEPLOYED-DAEMIO-BACKEND";
+// Local mode: serve this page from the same FastAPI server (for example /site).
+// For a separately hosted frontend, replace this with your deployed HTTPS backend URL.
+const DAEMIO_API_BASE=window.location.origin;
 const panel=document.getElementById("daemio-panel");
 const launcher=document.getElementById("daemio-launcher");
 const closeButton=document.getElementById("daemio-close");
@@ -276,10 +278,6 @@ form.addEventListener("submit",async event=>{
  event.preventDefault();
  const message=input.value.trim();
  if(!message)return;
- if(DAEMIO_API_BASE.includes("YOUR-DEPLOYED-DAEMIO-BACKEND")){
-  status.textContent="Backend URL not configured. Set DAEMIO_API_BASE in index.html.";
-  return;
- }
  addMessage(message,"user");
  input.value="";
  input.disabled=true;send.disabled=true;
